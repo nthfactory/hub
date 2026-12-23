@@ -1,8 +1,9 @@
 {
-  "name": "NTH Factory Hub",
-  "short_name": "NTH Hub",
-  "start_url": "/",
+  "name": "NTH Factory - Hệ thống nội bộ",
+  "short_name": "NTH Factory",
+  "start_url": "/app/",
+  "scope": "/app/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a"
+  "background_color": "#f3f5f8",
+  "theme_color": "#0f4c81"
 }
