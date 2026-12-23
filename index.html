@@ -3,205 +3,293 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NTH Factory — Hệ Thống Điều Hành</title>
-  <meta name="theme-color" content="#111315" />
+  <title>NTH Factory — Điều Hành Sản Xuất</title>
+  <meta name="theme-color" content="#0d0f12" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./nthfactory.png" />
   <link rel="apple-touch-icon" href="./nthfactory.png" />
   <style>
     :root {
-      --ink: #111315;
-      --ink-2: #1f242b;
-      --line: #2e343d;
-      --bg: #f4f5f7;
-      --white: #ffffff;
-      --muted: #9ca3af;
+      --bg: #eef0f3;
+      --panel: #ffffff;
+      --dark: #0d0f12;
+      --dark-2: #171a1f;
+      --ink: #111317;
+      --muted: #5f6875;
+      --line: #d6dbe2;
+      --line-dark: #262b33;
       --gold: #f5b700;
-      --sidebar-w: 236px;
-      --topbar-h: 54px;
+      --ok: #16a34a;
+      --err: #dc2626;
+      --rail-w: 248px;
+      --head-h: 58px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       overflow: hidden;
     }
 
-    .shell { display: flex; height: 100vh; width: 100vw; }
+    .app { display: flex; height: 100vh; width: 100vw; }
 
-    .sidebar {
-      width: var(--sidebar-w);
-      background: var(--ink);
-      color: var(--white);
+    .rail {
+      width: var(--rail-w);
+      background: var(--dark);
+      color: #fff;
       display: flex;
       flex-direction: column;
-      border-right: 1px solid var(--line);
+      border-right: 1px solid var(--line-dark);
       flex-shrink: 0;
+      z-index: 40;
       transition: transform 0.2s ease;
-      z-index: 50;
     }
 
     .brand {
-      height: var(--topbar-h);
+      height: var(--head-h);
       padding: 0 14px;
       display: flex;
       align-items: center;
       gap: 10px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-dark);
     }
 
-    .brand-logo {
-      background: var(--white);
-      border-radius: 6px;
-      padding: 3px 6px;
-      height: 32px;
+    .brand-mark {
+      background: #fff;
+      border-radius: 7px;
+      padding: 4px 7px;
+      height: 34px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      border-bottom: 2px solid var(--gold);
     }
 
-    .brand-logo img { height: 24px; width: auto; max-width: 84px; object-fit: contain; display: block; }
+    .brand-mark img {
+      height: 24px;
+      width: auto;
+      max-width: 86px;
+      object-fit: contain;
+      display: block;
+    }
 
-    .brand-name { font-size: 14px; font-weight: 800; line-height: 1.1; }
-    .brand-name small { display: block; font-size: 10.5px; font-weight: 600; color: var(--gold); margin-top: 2px; }
+    .brand-title { font-size: 13.5px; font-weight: 900; letter-spacing: 0.04em; line-height: 1.15; }
+    .brand-title span { display: block; font-size: 10.5px; font-weight: 600; color: var(--gold); margin-top: 2px; }
 
-    .nav-group { padding: 12px 10px; flex: 1; overflow-y: auto; }
-    .nav-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7280; padding: 0 8px 8px; }
+    .rail-sec { padding: 14px 10px; flex: 1; overflow-y: auto; }
+    .rail-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7c8594;
+      padding: 0 8px 8px;
+    }
 
-    .nav-btn {
+    .nav-item {
       width: 100%;
       border: 1px solid transparent;
       background: transparent;
-      color: #d1d5db;
+      color: #cfd6e0;
       padding: 10px 11px;
-      border-radius: 8px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
+      justify-content: space-between;
+      gap: 8px;
       cursor: pointer;
+      margin-bottom: 6px;
       text-align: left;
-      margin-bottom: 4px;
-      transition: all 0.14s ease;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
-    .nav-btn:hover { background: var(--ink-2); color: var(--white); }
-    .nav-btn.active { background: var(--gold); color: var(--ink); font-weight: 800; }
-    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-item:hover { background: var(--dark-2); color: #fff; border-color: var(--line-dark); }
+    .nav-item.active {
+      background: var(--gold);
+      color: var(--dark);
+      border-color: var(--gold);
+      box-shadow: inset 3px 0 0 var(--dark);
+    }
 
-    .sidebar-foot { padding: 12px 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); line-height: 1.4; }
-    .sidebar-foot strong { color: var(--white); display: block; }
+    .nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .nav-left svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-name { display: block; font-size: 13px; font-weight: 800; line-height: 1.2; }
+    .nav-sub { display: block; font-size: 10.5px; opacity: 0.75; margin-top: 1px; }
 
-    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #64748b;
+      flex-shrink: 0;
+    }
+    .status-dot.ready { background: var(--ok); }
+    .status-dot.error { background: var(--err); }
+
+    .rail-foot {
+      padding: 12px 14px;
+      border-top: 1px solid var(--line-dark);
+      background: #090b0d;
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+    .rail-foot strong { color: #fff; font-weight: 700; display: block; }
+
+    .workspace { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; }
 
     .topbar {
-      height: var(--topbar-h);
-      background: var(--white);
-      border-bottom: 2px solid var(--ink);
+      height: var(--head-h);
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
       padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      position: relative;
       flex-shrink: 0;
     }
 
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold) 220px, transparent 220px);
+      pointer-events: none;
+    }
 
-    .menu-toggle {
+    .top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .burger {
       display: none;
-      border: 1px solid #d1d5db;
-      background: var(--white);
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
       color: var(--ink);
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
       font-size: 18px;
-    }
-
-    .module-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-    .tool-btn {
-      border: 1px solid #d1d5db;
-      background: var(--white);
-      color: var(--ink);
-      padding: 6px 10px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 700;
       cursor: pointer;
     }
 
-    .tool-btn:hover { border-color: var(--ink); background: #f9fafb; }
-    .tool-btn.gold { background: var(--gold); border-color: var(--ink); }
+    .crumb-title { font-size: 15px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: #f3f4f6;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+    }
 
-    .stage { flex: 1; position: relative; background: var(--white); }
-    .mod-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: none; background: var(--white); }
-    .mod-frame.active { display: block; }
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
 
-    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 40; }
+    .act-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .act-btn:hover { border-color: var(--dark); background: #f8fafc; }
+    .act-btn.primary { background: var(--dark); color: var(--gold); border-color: var(--dark); }
 
-    @media (max-width: 820px) {
-      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .backdrop.open { display: block; }
-      .menu-toggle { display: inline-flex; }
-      .hide-mobile { display: none; }
+    .stage { flex: 1; position: relative; background: #fff; }
+    .frame { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: none; background: #fff; }
+    .frame.active { display: block; }
+
+    .scrim {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 15, 18, 0.55);
+      z-index: 30;
+    }
+
+    @media (max-width: 860px) {
+      .rail { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-100%); }
+      .rail.open { transform: translateX(0); }
+      .scrim.open { display: block; }
+      .burger { display: inline-flex; align-items: center; justify-content: center; }
+      .crumb-path, .hide-sm { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar" id="sidebar">
+  <div class="app">
+    <aside class="rail" id="rail">
       <div class="brand">
-        <div class="brand-logo"><img src="./nthfactory.png" alt="NTH" /></div>
-        <div class="brand-name">NTH FACTORY<small>App điều hành</small></div>
+        <div class="brand-mark"><img src="./nthfactory.png" alt="NTH Factory" /></div>
+        <div class="brand-title">NTH FACTORY<span>HUB ĐIỀU HÀNH</span></div>
       </div>
 
-      <nav class="nav-group">
-        <div class="nav-label">Phân hệ vận hành</div>
-        <button class="nav-btn active" data-id="progress" onclick="openModule('progress')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          <span>Tra cứu, QC & Tiến độ</span>
-        </button>
-        <button class="nav-btn" data-id="scanphoto" onclick="openModule('scanphoto')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <span>Scan & Chụp ảnh</span>
-        </button>
-        <button class="nav-btn" data-id="baocao" onclick="openModule('baocao')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          <span>Báo cáo điều hành</span>
-        </button>
-      </nav>
+      <div class="rail-sec">
+        <div class="rail-label">Phân hệ vận hành</div>
 
-      <div class="sidebar-foot">
+        <button class="nav-item active" data-id="progress" onclick="switchMod('progress')">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>
+              <span class="nav-name">Tra cứu, QC & Tiến độ</span>
+              <span class="nav-sub">Bản vẽ · Xưởng · PASS QC</span>
+            </span>
+          </span>
+          <span class="status-dot" id="dot-progress"></span>
+        </button>
+
+        <button class="nav-item" data-id="scanphoto" onclick="switchMod('scanphoto')">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>
+              <span class="nav-name">Quét giao & Chụp ảnh</span>
+              <span class="nav-sub">Drive · SCAN_LOG</span>
+            </span>
+          </span>
+          <span class="status-dot" id="dot-scanphoto"></span>
+        </button>
+
+        <button class="nav-item" data-id="baocao" onclick="switchMod('baocao')">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>
+              <span class="nav-name">Báo cáo điều hành</span>
+              <span class="nav-sub">SLA · Tồn đơn · SKU</span>
+            </span>
+          </span>
+          <span class="status-dot" id="dot-baocao"></span>
+        </button>
+      </div>
+
+      <div class="rail-foot">
         <strong>176 Nguyễn Văn Giáp</strong>
-        Nam Từ Liêm, Hà Nội
+        Cầu Diễn, Nam Từ Liêm, Hà Nội
       </div>
     </aside>
 
-    <div class="backdrop" id="backdrop" onclick="toggleMenu(false)"></div>
+    <div class="scrim" id="scrim" onclick="toggleRail(false)"></div>
 
-    <main class="main">
+    <main class="workspace">
       <header class="topbar">
-        <div class="topbar-left">
-          <button class="menu-toggle" type="button" onclick="toggleMenu(true)" aria-label="Mở menu">☰</button>
-          <div class="module-title" id="currentTitle">Tra cứu, QC & Tiến độ</div>
+        <div class="top-left">
+          <button class="burger" type="button" onclick="toggleRail(true)" aria-label="Menu">☰</button>
+          <div class="crumb-title" id="modTitle">Tra cứu, QC & Tiến độ</div>
+          <span class="crumb-path" id="modPath">./progress.html</span>
         </div>
-        <div class="topbar-actions">
-          <button class="tool-btn" type="button" onclick="reloadCurrent()">↻ <span class="hide-mobile">Tải lại</span></button>
-          <button class="tool-btn gold" type="button" onclick="toggleFullscreen()">⛶ <span class="hide-mobile">Toàn màn hình</span></button>
+        <div class="top-actions">
+          <button class="act-btn" type="button" onclick="reloadMod()">↻ <span class="hide-sm">Tải lại</span></button>
+          <button class="act-btn primary" type="button" onclick="toggleFullscreen()">⛶ <span class="hide-sm">Toàn màn hình</span></button>
         </div>
       </header>
       <section class="stage" id="stage"></section>
@@ -211,41 +299,49 @@
   <script>
     const MODULES = {
       progress:  { title: 'Tra cứu, QC & Tiến độ', url: './progress.html' },
-      scanphoto: { title: 'Scan & Chụp ảnh',       url: './nthscan-main/nthscan-main/' },
-      baocao:    { title: 'Báo cáo điều hành',      url: './baocao-main/baocao-main/' }
+      scanphoto: { title: 'Quét giao & Chụp ảnh',  url: './scanphoto-main/' },
+      baocao:    { title: 'Báo cáo điều hành',     url: './baocao-main/baocao-main/' }
     };
 
     const stage = document.getElementById('stage');
     const frames = {};
-    let activeId = null;
+    let current = null;
 
-    function openModule(id) {
+    function switchMod(id) {
       if (!MODULES[id]) id = 'progress';
-      activeId = id;
-      localStorage.setItem('nth_last_module', id);
+      current = id;
+      localStorage.setItem('nth_hub_mod', id);
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
+      document.querySelectorAll('.nav-item').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.id === id);
       });
-      document.getElementById('currentTitle').textContent = MODULES[id].title;
+
+      document.getElementById('modTitle').textContent = MODULES[id].title;
+      document.getElementById('modPath').textContent = MODULES[id].url;
 
       if (!frames[id]) {
         const iframe = document.createElement('iframe');
-        iframe.className = 'mod-frame';
+        iframe.className = 'frame';
         iframe.src = MODULES[id].url;
         iframe.setAttribute('allow', 'camera; microphone; clipboard-read; clipboard-write; fullscreen');
+        iframe.addEventListener('load', () => {
+          const dot = document.getElementById('dot-' + id);
+          if (dot) dot.className = 'status-dot ready';
+        });
         stage.appendChild(iframe);
         frames[id] = iframe;
       }
 
-      Object.keys(frames).forEach(k => {
-        frames[k].classList.toggle('active', k === id);
-      });
-      toggleMenu(false);
+      Object.keys(frames).forEach(k => frames[k].classList.toggle('active', k === id));
+      toggleRail(false);
     }
 
-    function reloadCurrent() {
-      if (activeId && frames[activeId]) frames[activeId].src = MODULES[activeId].url;
+    function reloadMod() {
+      if (current && frames[current]) {
+        const dot = document.getElementById('dot-' + current);
+        if (dot) dot.className = 'status-dot';
+        frames[current].src = MODULES[current].url;
+      }
     }
 
     function toggleFullscreen() {
@@ -256,13 +352,13 @@
       }
     }
 
-    function toggleMenu(open) {
-      document.getElementById('sidebar').classList.toggle('open', open);
-      document.getElementById('backdrop').classList.toggle('open', open);
+    function toggleRail(open) {
+      document.getElementById('rail').classList.toggle('open', open);
+      document.getElementById('scrim').classList.toggle('open', open);
     }
 
-    const saved = localStorage.getItem('nth_last_module');
-    openModule(MODULES[saved] ? saved : 'progress');
+    const saved = localStorage.getItem('nth_hub_mod');
+    switchMod(MODULES[saved] ? saved : 'progress');
   </script>
 </body>
 </html>
