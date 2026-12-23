@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NTH Factory — Cổng Điều Hành Nội Bộ</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-green: #34d399;
+      --accent-amber: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-blue);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .card:hover, .card:active {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--accent-blue);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .icon-progress { background: rgba(56, 189, 248, 0.16); }
+    .icon-photo    { background: rgba(52, 211, 153, 0.16); }
+    .icon-report   { background: rgba(251, 191, 36, 0.16); }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .card-tag {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card-desc {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      padding-top: 12px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-badge">NTH FACTORY • 176 NGUYỄN VĂN GIÁP</div>
+      <h1>Cổng Điều Hành & Sản Xuất</h1>
+      <p class="subtitle">Chọn công cụ làm việc — giữ nguyên tốc độ và dữ liệu của từng hệ thống</p>
+    </header>
+
+    <main class="grid">
+      <!-- 1. Tra cứu & QC -->
+      <a class="card" href="https://nthfactory.github.io/nthscan/progress.html">
+        <div>
+          <div class="card-top">
+            <div class="icon icon-progress">🔍</div>
+            <div>
+              <div class="card-title">Tra Cứu, QC & Tiến Độ</div>
+              <div class="card-tag">Xưởng • Thiết kế • Đóng gói</div>
+            </div>
+          </div>
+          <p class="card-desc">
+            Quét mã vạch/QR xem bản vẽ thiết kế, đăng nhập xác nhận hoàn thành công đoạn và PASS QC, xem báo cáo chưa giao.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span>Mở công cụ</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 2. Scan & Chụp ảnh -->
+      <a class="card" href="https://nthfactory.github.io/scanphoto/">
+        <div>
+          <div class="card-top">
+            <div class="icon icon-photo">📸</div>
+            <div>
+              <div class="card-title">Scan & Chụp Ảnh</div>
+              <div class="card-tag">Lưu ảnh Drive & Google Sheet</div>
+            </div>
+          </div>
+          <p class="card-desc">
+            Quét mã liên tục, tự động chụp ảnh sản phẩm/chứng từ, đẩy nhanh vào thư mục Drive và ghi log đồng bộ lên Sheet.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span>Mở công cụ</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 3. Báo cáo điều hành -->
+      <a class="card" href="https://nthfactory.github.io/baocao/">
+        <div>
+          <div class="card-top">
+            <div class="icon icon-report">📊</div>
+            <div>
+              <div class="card-title">Báo Cáo Điều Hành</div>
+              <div class="card-tag">Ban quản lý • SLA • Tồn đơn</div>
+            </div>
+          </div>
+          <p class="card-desc">
+            Theo dõi cảnh báo tồn đơn hôm nay, quá hạn giao, năng suất theo ngày, Top khách hàng, mã SKU điểm nghẽn và lỗi QC.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span>Mở công cụ</span>
+          <span>→</span>
+        </div>
+      </a>
+    </main>
+
+    <footer class="footer-note">
+      Mẹo: Mở trang này trên điện thoại rồi chọn <strong>“Thêm vào màn hình chính”</strong> để dùng như ứng dụng nội bộ.
+    </footer>
+  </div>
+</body>
+</html>
