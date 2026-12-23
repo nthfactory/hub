@@ -1004,37 +1004,6 @@
       fetchTargetsFromSheet();
       if (queue.some(function(x) { return x.status === 'pending'; })) pumpQueue();
     });
-    (function nthHubReceiver() {
-      function runOrderCmd(order, mode) {
-        var clean = String(order || '').trim();
-        if (!clean) return;
-        if (typeof processIncomingCode === 'function') {
-          // Đổ vào đúng ô #orderInput để nhìn thấy, sau đó gọi thẳng hàm ghi nhận
-          if (inputEl) inputEl.value = clean;
-          processIncomingCode(clean, 'HUB_CMD', false);
-        } else if (inputEl) {
-          inputEl.value = clean;
-          handleManualSubmit();
-        }
-      }
-
-      // 1. Nhận lệnh từ URL (?order=4291646100&mode=ship) khi Hub mở trang
-      var params = new URLSearchParams(window.location.search);
-      var urlOrder = params.get('order');
-      var urlMode = params.get('tab') || params.get('mode') || '';
-      if (urlOrder) {
-        setTimeout(function() { runOrderCmd(urlOrder, urlMode); }, 450);
-      }
-
-      // 2. Nhận lệnh trực tiếp từ Hub qua postMessage
-      window.addEventListener('message', function(e) {
-        if (e.origin !== window.location.origin) return;
-        var d = e.data || {};
-        if ((d.type === 'NTH_EXEC_CMD' || d.type === 'NTH_DISPATCH_ORDER') && d.order) {
-          runOrderCmd(d.order, d.action || d.mode || '');
-        }
-      });
-    })();
   </script>
 </body>
 </html>
