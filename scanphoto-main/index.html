@@ -1004,6 +1004,49 @@
       fetchTargetsFromSheet();
       if (queue.some(function(x) { return x.status === 'pending'; })) pumpQueue();
     });
+    (function nthHubReceiver() {
+  function runOrderCmd(order, mode) {
+    if (!order) return;
+    // Tìm ô nhập mã đơn phổ biến trong app
+    const input = document.querySelector(
+      '#orderCode, #searchInput, #barcodeInput, #manualInput, #q, input[type="search"], input[type="text"]'
+    );
+    if (!input) return;
+
+    input.value = order;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+
+    // Nếu app có form -> submit luôn; nếu không -> giả lập nhấn Enter
+    if (input.form) {
+      input.form.requestSubmit?.();
+    } else {
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    }
+
+    // Nếu có hàm tìm kiếm riêng trong trang, gọi trực tiếp
+    if (typeof window.searchOrder === 'function') window.searchOrder(order);
+    if (typeof window.handleScan === 'function') window.handleScan(order);
+    if (typeof window.lookupOrder === 'function') window.lookupOrder(order);
+  }
+
+  // Cách 1: Nhận lệnh từ URL (?order=4291646100&tab=design) khi mới mở
+  const params = new URLSearchParams(window.location.search);
+  const urlOrder = params.get('order');
+  const urlMode = params.get('tab') || params.get('mode') || '';
+  if (urlOrder) {
+    setTimeout(() => runOrderCmd(urlOrder, urlMode), 300);
+  }
+
+  // Cách 2: Nhận lệnh trực tiếp từ Hub qua postMessage
+  window.addEventListener('message', (e) => {
+    if (e.origin !== window.location.origin) return;
+    const d = e.data || {};
+    if ((d.type === 'NTH_EXEC_CMD' || d.type === 'NTH_DISPATCH_ORDER') && d.order) {
+      runOrderCmd(d.order, d.action || d.mode || '');
+    }
+  });
+})();
   </script>
 </body>
 </html>
