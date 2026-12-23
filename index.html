@@ -17,8 +17,7 @@
       --white: #ffffff;
       --muted: #9ca3af;
       --gold: #f5b700;
-      --gold-hover: #ffca28;
-      --sidebar-w: 230px;
+      --sidebar-w: 236px;
       --topbar-h: 54px;
     }
 
@@ -32,14 +31,8 @@
       overflow: hidden;
     }
 
-    /* Layout tổng thể: Sidebar trái + Màn hình chính phải */
-    .shell {
-      display: flex;
-      height: 100vh;
-      width: 100vw;
-    }
+    .shell { display: flex; height: 100vh; width: 100vw; }
 
-    /* Sidebar */
     .sidebar {
       width: var(--sidebar-w);
       background: var(--ink);
@@ -72,43 +65,13 @@
       flex-shrink: 0;
     }
 
-    .brand-logo img {
-      height: 24px;
-      width: auto;
-      max-width: 80px;
-      object-fit: contain;
-      display: block;
-    }
+    .brand-logo img { height: 24px; width: auto; max-width: 84px; object-fit: contain; display: block; }
 
-    .brand-name {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1.1;
-    }
+    .brand-name { font-size: 14px; font-weight: 800; line-height: 1.1; }
+    .brand-name small { display: block; font-size: 10.5px; font-weight: 600; color: var(--gold); margin-top: 2px; }
 
-    .brand-name small {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--gold);
-      margin-top: 2px;
-    }
-
-    .nav-group {
-      padding: 12px 10px;
-      flex: 1;
-      overflow-y: auto;
-    }
-
-    .nav-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #6b7280;
-      padding: 0 8px 8px;
-    }
+    .nav-group { padding: 12px 10px; flex: 1; overflow-y: auto; }
+    .nav-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7280; padding: 0 8px 8px; }
 
     .nav-btn {
       width: 100%;
@@ -128,41 +91,14 @@
       transition: all 0.14s ease;
     }
 
-    .nav-btn:hover {
-      background: var(--ink-2);
-      color: var(--white);
-    }
+    .nav-btn:hover { background: var(--ink-2); color: var(--white); }
+    .nav-btn.active { background: var(--gold); color: var(--ink); font-weight: 800; }
+    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-    .nav-btn.active {
-      background: var(--gold);
-      color: var(--ink);
-      font-weight: 800;
-    }
-
-    .nav-btn svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-
-    .sidebar-foot {
-      padding: 12px 14px;
-      border-top: 1px solid var(--line);
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
+    .sidebar-foot { padding: 12px 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); line-height: 1.4; }
     .sidebar-foot strong { color: var(--white); display: block; }
 
-    /* Khu vực làm việc bên phải */
-    .main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      height: 100vh;
-    }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; }
 
     .topbar {
       height: var(--topbar-h);
@@ -176,12 +112,7 @@
       flex-shrink: 0;
     }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .menu-toggle {
       display: none;
@@ -197,20 +128,9 @@
       font-size: 18px;
     }
 
-    .module-title {
-      font-size: 15px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .module-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .tool-btn {
       border: 1px solid #d1d5db;
@@ -221,58 +141,19 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
     }
 
     .tool-btn:hover { border-color: var(--ink); background: #f9fafb; }
+    .tool-btn.gold { background: var(--gold); border-color: var(--ink); }
 
-    .tool-btn.gold {
-      background: var(--gold);
-      border-color: var(--ink);
-    }
+    .stage { flex: 1; position: relative; background: var(--white); }
+    .mod-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: none; background: var(--white); }
+    .mod-frame.active { display: block; }
 
-    /* Vùng chứa iframe các module */
-    .stage {
-      flex: 1;
-      position: relative;
-      background: var(--white);
-    }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 40; }
 
-    .mod-frame {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: none;
-      background: var(--white);
-    }
-
-    .mod-frame.active {
-      display: block;
-    }
-
-    .backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 40;
-    }
-
-    /* Responsive cho điện thoại */
     @media (max-width: 820px) {
-      .sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        transform: translateX(-100%);
-      }
+      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
       .backdrop.open { display: block; }
       .menu-toggle { display: inline-flex; }
@@ -282,37 +163,26 @@
 </head>
 <body>
   <div class="shell">
-    <!-- Sidebar menu các module -->
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <div class="brand-logo">
-          <img src="./nthfactory.png" alt="NTH" />
-        </div>
-        <div class="brand-name">
-          NTH FACTORY
-          <small>App điều hành</small>
-        </div>
+        <div class="brand-logo"><img src="./nthfactory.png" alt="NTH" /></div>
+        <div class="brand-name">NTH FACTORY<small>App điều hành</small></div>
       </div>
 
       <nav class="nav-group">
         <div class="nav-label">Phân hệ vận hành</div>
-
         <button class="nav-btn active" data-id="progress" onclick="openModule('progress')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>Tra cứu, QC & Tiến độ</span>
         </button>
-
         <button class="nav-btn" data-id="scanphoto" onclick="openModule('scanphoto')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           <span>Scan & Chụp ảnh</span>
         </button>
-
         <button class="nav-btn" data-id="baocao" onclick="openModule('baocao')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span>Báo cáo điều hành</span>
         </button>
-
-        <!-- SAU NÀY THÊM MODULE MỚI: copy 1 nút <button> ở trên dán vào đây rồi thêm link trong biến MODULES bên dưới -->
       </nav>
 
       <div class="sidebar-foot">
@@ -323,7 +193,6 @@
 
     <div class="backdrop" id="backdrop" onclick="toggleMenu(false)"></div>
 
-    <!-- Màn hình chính -->
     <main class="main">
       <header class="topbar">
         <div class="topbar-left">
@@ -331,32 +200,19 @@
           <div class="module-title" id="currentTitle">Tra cứu, QC & Tiến độ</div>
         </div>
         <div class="topbar-actions">
-          <button class="tool-btn" type="button" onclick="reloadCurrent()" title="Tải lại module đang mở">↻ <span class="hide-mobile">Tải lại</span></button>
-          <a class="tool-btn gold" id="openNewTab" href="https://nthfactory.github.io/nthscan/progress.html" target="_blank" rel="noopener">Mở tab riêng ↗</a>
+          <button class="tool-btn" type="button" onclick="reloadCurrent()">↻ <span class="hide-mobile">Tải lại</span></button>
+          <button class="tool-btn gold" type="button" onclick="toggleFullscreen()">⛶ <span class="hide-mobile">Toàn màn hình</span></button>
         </div>
       </header>
-
       <section class="stage" id="stage"></section>
     </main>
   </div>
 
   <script>
-    // =====================================================
-    // DANH SÁCH MODULE — Sau này muốn thêm app mới chỉ cần thêm 1 dòng ở đây
-    // =====================================================
     const MODULES = {
-      progress: {
-        title: 'Tra cứu, QC & Tiến độ',
-        url: 'https://nthfactory.github.io/nthscan/progress.html'
-      },
-      scanphoto: {
-        title: 'Scan & Chụp ảnh',
-        url: 'https://nthfactory.github.io/scanphoto/'
-      },
-      baocao: {
-        title: 'Báo cáo điều hành',
-        url: 'https://nthfactory.github.io/baocao/'
-      }
+      progress:  { title: 'Tra cứu, QC & Tiến độ', url: './progress.html' },
+      scanphoto: { title: 'Scan & Chụp ảnh',       url: './nthscan-main/nthscan-main/' },
+      baocao:    { title: 'Báo cáo điều hành',      url: './baocao-main/baocao-main/' }
     };
 
     const stage = document.getElementById('stage');
@@ -368,16 +224,11 @@
       activeId = id;
       localStorage.setItem('nth_last_module', id);
 
-      // Đổi trạng thái nút menu
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.id === id);
       });
-
-      // Cập nhật tiêu đề & nút mở tab riêng
       document.getElementById('currentTitle').textContent = MODULES[id].title;
-      document.getElementById('openNewTab').href = MODULES[id].url;
 
-      // Lazy-load: chỉ tải module khi người dùng bấm vào lần đầu
       if (!frames[id]) {
         const iframe = document.createElement('iframe');
         iframe.className = 'mod-frame';
@@ -387,17 +238,21 @@
         frames[id] = iframe;
       }
 
-      // Ẩn các module khác, hiện module đang chọn (giữ nguyên trạng thái đang làm việc)
       Object.keys(frames).forEach(k => {
         frames[k].classList.toggle('active', k === id);
       });
-
       toggleMenu(false);
     }
 
     function reloadCurrent() {
-      if (activeId && frames[activeId]) {
-        frames[activeId].src = MODULES[activeId].url;
+      if (activeId && frames[activeId]) frames[activeId].src = MODULES[activeId].url;
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
       }
     }
 
@@ -406,7 +261,6 @@
       document.getElementById('backdrop').classList.toggle('open', open);
     }
 
-    // Tự động mở lại module lần gần nhất đã dùng
     const saved = localStorage.getItem('nth_last_module');
     openModule(MODULES[saved] ? saved : 'progress');
   </script>
