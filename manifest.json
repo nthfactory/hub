@@ -1,11 +1,11 @@
 {
   "name": "NTH Factory - Cổng Điều Hành",
   "short_name": "NTH Hub",
-  "start_url": "/app/",
-  "scope": "/app/",
+  "start_url": "/hub/",
+  "scope": "/hub/",
   "display": "standalone",
-  "background_color": "#f6f7f9",
-  "theme_color": "#111315",
+  "background_color": "#f4f5f7",
+  "theme_color": "#0d0f12",
   "icons": [
     {
       "src": "./nthfactory.png",
