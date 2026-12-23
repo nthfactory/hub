@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NTH Factory — Future OS · v2.5</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NTH Factory — Future OS · v2.6</title>
   <meta name="theme-color" content="#f5b700" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./nthfactory.png" />
@@ -12,8 +12,8 @@
     :root {
       --bg-1: #f8fafc;
       --bg-2: #eef4ff;
-      --glass: rgba(255, 255, 255, 0.76);
-      --glass-strong: rgba(255, 255, 255, 0.92);
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.94);
       --ink: #0b1220;
       --muted: #5b687d;
       --line: rgba(15, 23, 42, 0.08);
@@ -39,9 +39,9 @@
         linear-gradient(160deg, var(--bg-1), var(--bg-2));
     }
 
-    .os { display: flex; height: 100vh; width: 100vw; position: relative; }
+    .os { display: flex; height: 100dvh; width: 100vw; position: relative; }
 
-    /* Cột điều hướng kính siêu gọn */
+    /* Cột điều hướng kính siêu gọn (Desktop) */
     .rail {
       width: var(--rail-w);
       margin: 10px 0 10px 10px;
@@ -96,12 +96,7 @@
 
     .brand-core img { max-height: 22px; max-width: 34px; object-fit: contain; display: block; }
 
-    .brand-txt {
-      opacity: 0;
-      transform: translateX(-4px);
-      transition: all 0.18s ease;
-      line-height: 1.15;
-    }
+    .brand-txt { opacity: 0; transform: translateX(-4px); transition: all 0.18s ease; line-height: 1.15; }
     .brand-txt strong { font-size: 12.5px; font-weight: 900; letter-spacing: 0.04em; display: block; }
     .brand-txt span {
       font-size: 10px;
@@ -130,11 +125,7 @@
       transition: all 0.18s ease;
     }
 
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--ink);
-      border-color: var(--line);
-    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.72); color: var(--ink); border-color: var(--line); }
 
     .nav-btn.active {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -146,12 +137,7 @@
     .nav-btn svg { width: 19px; height: 19px; flex-shrink: 0; transition: transform 0.18s ease; }
     .nav-btn:hover svg { transform: scale(1.06); }
 
-    .nav-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      opacity: 0;
-      transition: opacity 0.16s ease;
-    }
+    .nav-label { font-size: 12.5px; font-weight: 700; opacity: 0; transition: opacity 0.16s ease; }
     .rail:hover .nav-label, .rail.expanded .nav-label { opacity: 1; }
 
     .pulse {
@@ -177,7 +163,7 @@
     .rail-foot strong { display: block; color: var(--ink); font-weight: 800; }
 
     /* Workspace */
-    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; padding: 10px; gap: 10px; }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100dvh; padding: 10px; gap: 10px; }
 
     .topbar {
       height: var(--top-h);
@@ -307,6 +293,9 @@
     }
     .frame.active { opacity: 1; pointer-events: auto; transform: scale(1); }
 
+    /* Mobile Bottom Dock (ẩn trên desktop) */
+    .dock { display: none; }
+
     .scrim { display: none; position: fixed; inset: 0; background: rgba(11, 18, 32, 0.38); backdrop-filter: blur(4px); z-index: 30; }
 
     @media (max-width: 760px) {
@@ -321,11 +310,56 @@
       .rail .brand-txt, .rail .nav-label, .rail .pulse { opacity: 1; transform: none; }
       .rail.open { transform: translateX(0); }
       .scrim.open { display: block; }
+
       .burger { display: inline-flex; align-items: center; justify-content: center; }
-      .main { padding: 6px; gap: 6px; }
-      .topbar { border-radius: 14px; padding: 0 10px; }
+      .main { padding: 6px 6px calc(76px + env(safe-area-inset-bottom)); gap: 6px; }
+      .topbar { height: 48px; border-radius: 14px; padding: 0 10px; }
+      .chip { font-size: 12px; padding: 4px 10px; }
       .stage-wrap, .stage { border-radius: 15px; }
       .clock, .ver-badge, .hide-m { display: none; }
+      .btn { height: 32px; padding: 0 9px; font-size: 11.5px; }
+
+      .dock {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        position: fixed;
+        left: 8px;
+        right: 8px;
+        bottom: calc(8px + env(safe-area-inset-bottom));
+        padding: 6px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(22px) saturate(170%);
+        -webkit-backdrop-filter: blur(22px) saturate(170%);
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+        z-index: 35;
+      }
+
+      .dock-btn {
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        border-radius: 14px;
+        padding: 6px 4px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-size: 10.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .dock-btn svg { width: 18px; height: 18px; }
+      .dock-btn.active {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(245, 183, 0, 0.55);
+      }
+      .dock-btn.active svg { color: var(--gold); }
     }
   </style>
 </head>
@@ -334,7 +368,7 @@
     <aside class="rail" id="rail">
       <div class="brand">
         <div class="brand-ring"><div class="brand-core"><img src="./nthfactory.png" alt="NTH" /></div></div>
-        <div class="brand-txt"><strong>NTH FACTORY</strong><span id="railVer">FUTURE OS · v2.5</span></div>
+        <div class="brand-txt"><strong>NTH FACTORY</strong><span id="railVer">FUTURE OS · v2.6</span></div>
       </div>
 
       <nav class="nav">
@@ -358,7 +392,7 @@
       </nav>
 
       <div class="rail-foot">
-        <strong id="footVer">v2.5 · 23/12/2026</strong>
+        <strong id="footVer">v2.6 · 23/12/2026</strong>
         176 Nguyễn Văn Giáp
       </div>
     </aside>
@@ -370,12 +404,12 @@
         <div class="top-l">
           <button class="burger" type="button" onclick="toggleRail(true)">☰</button>
           <div class="chip"><i></i><span id="modTitle">Tiến độ & QC</span></div>
-          <span class="ver-badge" id="topVer">v2.5</span>
+          <span class="ver-badge" id="topVer">v2.6</span>
         </div>
 
         <div class="top-r">
           <span class="clock" id="clock">--:--</span>
-          <button class="btn" type="button" onclick="togglePin()">📌 <span class="hide-m">Ghim</span></button>
+          <button class="btn hide-m" type="button" onclick="togglePin()">📌 Ghim</button>
           <button class="btn" type="button" onclick="reloadMod()">↻ <span class="hide-m">Tải lại</span></button>
           <button class="btn shine" type="button" onclick="toggleFull()">⛶ <span class="hide-m">Full</span></button>
         </div>
@@ -385,10 +419,26 @@
         <section class="stage" id="stage"></section>
       </div>
     </main>
+
+    <!-- Dock 3 tab cho điện thoại -->
+    <nav class="dock" aria-label="Điều hướng nhanh">
+      <button class="dock-btn active" data-id="progress" onclick="openMod('progress')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Tiến độ</span>
+      </button>
+      <button class="dock-btn" data-id="scanphoto" onclick="openMod('scanphoto')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>Scan/Ảnh</span>
+      </button>
+      <button class="dock-btn" data-id="baocao" onclick="openMod('baocao')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Báo cáo</span>
+      </button>
+    </nav>
   </div>
 
   <script>
-    const HUB_VERSION = 'v2.5';
+    const HUB_VERSION = 'v2.6';
     const HUB_DATE = '23/12/2026';
 
     const MODS = {
@@ -419,7 +469,9 @@
       current = id;
       localStorage.setItem('nth_hub_mod', id);
 
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+      document.querySelectorAll('.nav-btn, .dock-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.id === id);
+      });
       document.getElementById('modTitle').textContent = MODS[id].title;
 
       if (!frames[id]) {
