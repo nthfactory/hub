@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NTH Factory — Future OS</title>
+  <title>NTH Factory — Future OS · v2.4</title>
   <meta name="theme-color" content="#f5b700" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./nthfactory.png" />
@@ -18,7 +18,6 @@
       --line: #e2e8f0;
       --gold: #f5b700;
       --gold-soft: rgba(245, 183, 0, 0.16);
-      --cyan: #0284c7;
       --ok: #10b981;
       --rail-w: 68px;
       --rail-exp: 212px;
@@ -41,7 +40,6 @@
 
     .os { display: flex; height: 100vh; width: 100vw; }
 
-    /* Cột điều hướng siêu gọn */
     .rail {
       width: var(--rail-w);
       background: rgba(255, 255, 255, 0.94);
@@ -81,12 +79,7 @@
       box-shadow: 0 1px 0 var(--gold);
     }
 
-    .brand-box img {
-      max-height: 22px;
-      max-width: 36px;
-      object-fit: contain;
-      display: block;
-    }
+    .brand-box img { max-height: 22px; max-width: 36px; object-fit: contain; display: block; }
 
     .brand-txt {
       font-size: 12px;
@@ -164,9 +157,10 @@
       font-size: 10.5px;
       color: var(--muted);
       white-space: nowrap;
+      line-height: 1.35;
     }
+    .rail-foot strong { color: var(--ink); font-weight: 700; display: block; }
 
-    /* Khu vực chính */
     .main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; }
 
     .topbar {
@@ -182,7 +176,7 @@
       flex-shrink: 0;
     }
 
-    .top-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .top-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
 
     .burger {
       display: none;
@@ -209,6 +203,17 @@
       white-space: nowrap;
     }
     .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); display: inline-block; }
+
+    .ver-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
 
     .top-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
@@ -265,7 +270,7 @@
       .rail.open { transform: translateX(0); }
       .scrim.open { display: block; }
       .burger { display: inline-flex; align-items: center; justify-content: center; }
-      .clock, .hide-m { display: none; }
+      .clock, .ver-pill, .hide-m { display: none; }
       .stage { margin: 6px; border-radius: 10px; }
     }
   </style>
@@ -275,7 +280,7 @@
     <aside class="rail" id="rail">
       <div class="brand">
         <div class="brand-box"><img src="./nthfactory.png" alt="NTH" /></div>
-        <div class="brand-txt">NTH FACTORY<small>FUTURE OS · HUB</small></div>
+        <div class="brand-txt">NTH FACTORY<small id="railVer">HUB · v2.4</small></div>
       </div>
 
       <nav class="nav">
@@ -298,7 +303,10 @@
         </button>
       </nav>
 
-      <div class="rail-foot">176 Nguyễn Văn Giáp</div>
+      <div class="rail-foot">
+        <strong id="footVer">v2.4 · 23/12/2026</strong>
+        176 Nguyễn Văn Giáp
+      </div>
     </aside>
 
     <div class="scrim" id="scrim" onclick="toggleRail(false)"></div>
@@ -308,6 +316,7 @@
         <div class="top-l">
           <button class="burger" type="button" onclick="toggleRail(true)">☰</button>
           <div class="chip"><i></i><span id="modTitle">Tiến độ & QC</span></div>
+          <span class="ver-pill" id="topVer">v2.4</span>
         </div>
 
         <div class="top-r">
@@ -323,11 +332,19 @@
   </div>
 
   <script>
+    const HUB_VERSION = 'v2.4';
+    const HUB_DATE = '23/12/2026';
+
     const MODS = {
       progress:  { title: 'Tiến độ & QC', url: './progress.html' },
       scanphoto: { title: 'Scan & Chụp',  url: './scanphoto-main/' },
       baocao:    { title: 'Báo cáo',      url: './baocao-main/baocao-main/' }
     };
+
+    document.title = `NTH Factory — Future OS · ${HUB_VERSION}`;
+    document.getElementById('topVer').textContent = HUB_VERSION;
+    document.getElementById('railVer').textContent = `HUB · ${HUB_VERSION}`;
+    document.getElementById('footVer').textContent = `${HUB_VERSION} · ${HUB_DATE}`;
 
     const stage = document.getElementById('stage');
     const frames = {};
