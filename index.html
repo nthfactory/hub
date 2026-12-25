@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0" />
-  <title>NTH Factory — Hub Điều Hành · v4.1</title>
+  <title>NTH Factory — Hub Điều Hành · v4.2</title>
   <meta name="theme-color" content="#FFFFFF" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./nthfactory.png" />
@@ -136,17 +136,17 @@
       .card { border-radius: 14px; }
 
       .dock {
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
         position: fixed; left: 0; right: 0; bottom: 0;
-        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
         background: var(--surface); border-top: 1px solid var(--line); z-index: 35;
       }
       .dock-btn {
         border: none; background: transparent; color: var(--muted); border-radius: 11px;
         padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px;
-        font-size: 10.5px; font-weight: 600; cursor: pointer; touch-action: manipulation;
+        font-size: 10px; font-weight: 600; cursor: pointer; touch-action: manipulation;
       }
-      .dock-btn svg { width: 19px; height: 19px; }
+      .dock-btn svg { width: 18px; height: 18px; }
       .dock-btn.active { background: var(--ink); color: var(--surface); font-weight: 700; }
     }
   </style>
@@ -156,7 +156,7 @@
     <aside class="rail" id="rail">
       <div class="brand">
         <div class="brand-logo"><img src="./nthfactory.png" alt="NTH" /></div>
-        <div class="brand-txt"><strong>NTH FACTORY</strong><span id="railVer">HUB · v4.1</span></div>
+        <div class="brand-txt"><strong>NTH FACTORY</strong><span id="railVer">HUB · v4.2</span></div>
       </div>
 
       <nav class="nav">
@@ -164,6 +164,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span class="nav-label">Báo cáo điều hành</span>
           <span class="pulse" id="p-baocao"></span>
+        </button>
+        <button class="nav-btn" data-id="qc" onclick="openMod('qc')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span class="nav-label">QC</span>
+          <span class="pulse" id="p-qc"></span>
         </button>
         <button class="nav-btn" data-id="progress" onclick="openMod('progress')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -178,7 +183,7 @@
       </nav>
 
       <div class="rail-foot">
-        <strong id="footVer">v4.1 · 24/12/2026</strong>
+        <strong id="footVer">v4.2 · 25/12/2026</strong>
         176 Nguyễn Văn Giáp
       </div>
     </aside>
@@ -190,7 +195,7 @@
         <div class="top-l">
           <button class="burger" type="button" onclick="toggleRail(true)">☰</button>
           <div class="page-title" id="pageTitle">Báo cáo điều hành</div>
-          <span class="ver-pill" id="topVer">v4.1</span>
+          <span class="ver-pill" id="topVer">v4.2</span>
         </div>
 
         <div class="top-r">
@@ -210,9 +215,13 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         <span>Báo cáo</span>
       </button>
+      <button class="dock-btn" data-id="qc" onclick="openMod('qc')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>QC</span>
+      </button>
       <button class="dock-btn" data-id="progress" onclick="openMod('progress')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>TK · Đơn · QC</span>
+        <span>TK · Đơn</span>
       </button>
       <button class="dock-btn" data-id="scanphoto" onclick="openMod('scanphoto')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -222,12 +231,13 @@
   </div>
 
   <script>
-    const HUB_VERSION = 'v4.1';
-    const HUB_DATE = '24/12/2026';
+    const HUB_VERSION = 'v4.2';
+    const HUB_DATE = '25/12/2026';
     const IS_TOUCH_COMPACT = window.matchMedia('(max-width: 1024px)').matches;
 
     const MODS = {
       baocao:    { title: 'Báo cáo điều hành',        url: './baocao-main/baocao-main/' },
+      qc:        { title: 'QC',                       url: './qc-main/' },
       progress:  { title: 'Thiết kế - Check đơn - QC', url: './progress.html' },
       scanphoto: { title: 'Giao hàng - Chụp ảnh',    url: './scanphoto-main/' }
     };
