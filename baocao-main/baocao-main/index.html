@@ -203,62 +203,121 @@
           </div>
         </section>
 
-        <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 sm:gap-3"></div>
+        <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 sm:gap-3"></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
-          <div class="lg:col-span-6 bg-white rounded-xl shadow-xs border border-slate-200/90 p-3 sm:p-4 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-2.5"><h3 class="font-bold text-slate-700 text-xs uppercase tracking-wide">📈 Xu hướng Sản lượng & Đơn hàng theo ngày</h3><span class="text-[10px] text-slate-400">Chạm cột/ngày để xem</span></div>
-            <div class="relative h-56 sm:h-60 w-full flex-1"><canvas id="trendChart"></canvas></div>
-          </div>
-          <div class="lg:col-span-3 bg-white rounded-xl shadow-xs border border-slate-200/90 p-3 sm:p-4 flex flex-col">
-            <div class="flex items-center justify-between gap-1.5 mb-2.5"><h3 class="font-bold text-slate-700 text-xs uppercase tracking-wide truncate">🍩 Trọng số SP</h3><div class="inline-flex bg-slate-100 p-0.5 rounded-md border border-slate-200 shrink-0"><button type="button" data-wmode="customer" onclick="setWeightMode('customer')" class="wmode-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-[#1E3A5F] text-white cursor-pointer">Khách</button><button type="button" data-wmode="source" onclick="setWeightMode('source')" class="wmode-btn px-2 py-0.5 rounded text-[10px] font-medium text-slate-600 cursor-pointer">Nguồn</button></div></div>
-            <div class="relative h-56 sm:h-60 w-full flex-1"><canvas id="weightChart"></canvas></div>
-          </div>
-          <div class="lg:col-span-3 bg-white rounded-xl shadow-xs border border-slate-200/90 p-3 sm:p-4 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-2.5"><h3 class="font-bold text-slate-700 text-xs uppercase tracking-wide">🎯 Trọng số Tiến độ SLA</h3><span class="text-[10px] text-slate-400">Chạm để xem</span></div>
-            <div class="relative h-56 sm:h-60 w-full flex-1"><canvas id="slaChart"></canvas></div>
-          </div>
-        </div>
+        <!-- BỐ CỤC 2 CỘT: BÊN TRÁI TIẾN ĐỘ / ĐƠN HÀNG & BẢNG TOP (TO HƠN: ~66%), BÊN PHẢI CHẤT LƯỢNG QC (~34%) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-stretch">
-          <div class="bg-white rounded-xl shadow-xs border border-slate-200/90 overflow-hidden flex flex-col">
-            <div class="px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between gap-2"><h3 class="font-bold text-slate-700 text-xs uppercase tracking-wide">🏆 Top 10 Khách hàng theo Sản lượng (Kỳ lọc)</h3><span class="text-[11px] text-slate-400">Nhấn dòng để xem</span></div>
-            <div class="overflow-x-auto flex-1"><table class="w-full text-xs text-left whitespace-nowrap"><thead class="bg-slate-800 text-slate-100 uppercase text-[11px]"><tr class="h-9"><th class="px-3">#</th><th class="px-3">Khách hàng</th><th class="px-3 text-right">Số đơn</th><th class="px-3 text-right">Số SP</th><th class="px-3 text-right">Tỷ trọng</th><th class="px-3 text-right">Trễ / QH</th><th class="px-3 text-right">SLA %</th><th class="px-3 text-right">Lỗi QC</th></tr></thead><tbody id="topCustomerRows" class="divide-y divide-slate-100"></tbody></table></div>
-          </div>
-          <div class="bg-white rounded-xl shadow-xs border border-slate-200/90 overflow-hidden flex flex-col">
-            <div class="px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between gap-2"><h3 class="font-bold text-slate-700 text-xs uppercase tracking-wide">⚠️ Top 10 Mã SKU & Điểm nghẽn (Kỳ lọc)</h3><span class="text-[11px] text-slate-400">Nhấn dòng để xem</span></div>
-            <div class="overflow-x-auto flex-1"><table class="w-full text-xs text-left whitespace-nowrap"><thead class="bg-slate-800 text-slate-100 uppercase text-[11px]"><tr class="h-9"><th class="px-3">#</th><th class="px-3">Mã SKU / Dòng SP</th><th class="px-3">Khách chính</th><th class="px-3 text-right">Số đơn</th><th class="px-3 text-right">Tổng SP</th><th class="px-3 text-right">Trễ / QH</th><th class="px-3">Mức độ</th></tr></thead><tbody id="topProductRows" class="divide-y divide-slate-100"></tbody></table></div>
-          </div>
-        </div>
-
-        <!-- PHÂN KHU QC: BIỂU ĐỒ & CHI TIẾT LỖI QC (ĐẶT TRÊN BẢNG 3 CHẾ ĐỘ) -->
-        <section id="sec-qc" class="scroll-mt-[72px] bg-white rounded-xl shadow-xs border border-rose-200/90 p-3 sm:p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-2.5">
-            <div>
-              <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wide">🔍 Biểu đồ & Phân tích Lỗi QC (Kỳ lọc)</h3>
-              <p class="text-[11px] text-slate-500">Hiển thị số liệu trực tiếp • Phân theo Công đoạn, Khách hàng, Nguồn (Customs/FBA) & Nhóm lỗi</p>
+          <!-- CỘT TRÁI (8/12): TIẾN ĐỘ, ĐƠN HÀNG & TOP BẢNG -->
+          <div class="xl:col-span-8 space-y-4 min-w-0">
+            <!-- Hàng biểu đồ Tiến độ & Đơn hàng -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+              <div class="lg:col-span-6 bg-white rounded-xl shadow-xs border border-slate-200/90 p-3 sm:p-4 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <h3 class="font-bold text-slate-700 text-xs uppercase tracking-wide">📈 Xu hướng Sản lượng & Đơn hàng theo ngày</h3>
+                  <span class="text-[10px] text-slate-400">Chạm cột/ngày để xem</span>
+                </div>
+                <div class="relative h-60 sm:h-64 w-full flex-1"><canvas id="trendChart"></canvas></div>
+              </div>
+              <div class="lg:col-span-3 bg-white rounded-xl shadow-xs border border-slate-200/90 p-3 sm:p-4 flex flex-col">
+                <div class="flex items-center justify-between gap-1.5 mb-2.5">
+                  <h3 class="font-bold text-slate-700 text-xs uppercase tracking-wide truncate">🍩 Trọng số SP</h3>
+                  <div class="inline-flex bg-slate-100 p-0.5 rounded-md border border-slate-200 shrink-0">
+                    <button type="button" data-wmode="customer" onclick="setWeightMode('customer')" class="wmode-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-[#1E3A5F] text-white cursor-pointer">Khách</button>
+                    <button type="button" data-wmode="source" onclick="setWeightMode('source')" class="wmode-btn px-2 py-0.5 rounded text-[10px] font-medium text-slate-600 cursor-pointer">Nguồn</button>
+                  </div>
+                </div>
+                <div class="relative h-60 sm:h-64 w-full flex-1"><canvas id="weightChart"></canvas></div>
+              </div>
+              <div class="lg:col-span-3 bg-white rounded-xl shadow-xs border border-slate-200/90 p-3 sm:p-4 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <h3 class="font-bold text-slate-700 text-xs uppercase tracking-wide">🎯 Tiến độ SLA</h3>
+                  <span class="text-[10px] text-slate-400">Chạm để xem</span>
+                </div>
+                <div class="relative h-60 sm:h-64 w-full flex-1"><canvas id="slaChart"></canvas></div>
+              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <div class="inline-flex bg-slate-100 p-0.5 rounded-md border border-slate-200">
+
+            <!-- 2 Bảng Top 10 Khách hàng & Top 10 SKU -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 items-stretch">
+              <div class="bg-white rounded-xl shadow-xs border border-slate-200/90 overflow-hidden flex flex-col">
+                <div class="px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-slate-700 text-xs uppercase tracking-wide">🏆 Top 10 Khách hàng (Kỳ lọc)</h3>
+                  <span class="text-[11px] text-slate-400">Nhấn dòng để xem</span>
+                </div>
+                <div class="overflow-x-auto flex-1">
+                  <table class="w-full text-xs text-left whitespace-nowrap">
+                    <thead class="bg-slate-800 text-slate-100 uppercase text-[11px]">
+                      <tr class="h-9">
+                        <th class="px-2.5">#</th>
+                        <th class="px-2.5">Khách hàng</th>
+                        <th class="px-2.5 text-right">Đơn</th>
+                        <th class="px-2.5 text-right">SP</th>
+                        <th class="px-2.5 text-right">Tỷ trọng</th>
+                        <th class="px-2.5 text-right">Trễ/QH</th>
+                        <th class="px-2.5 text-right">SLA %</th>
+                        <th class="px-2.5 text-right">Lỗi QC</th>
+                      </tr>
+                    </thead>
+                    <tbody id="topCustomerRows" class="divide-y divide-slate-100"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl shadow-xs border border-slate-200/90 overflow-hidden flex flex-col">
+                <div class="px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-slate-700 text-xs uppercase tracking-wide">⚠️ Top 10 Mã SKU & Điểm nghẽn</h3>
+                  <span class="text-[11px] text-slate-400">Nhấn dòng để xem</span>
+                </div>
+                <div class="overflow-x-auto flex-1">
+                  <table class="w-full text-xs text-left whitespace-nowrap">
+                    <thead class="bg-slate-800 text-slate-100 uppercase text-[11px]">
+                      <tr class="h-9">
+                        <th class="px-2.5">#</th>
+                        <th class="px-2.5">Mã SKU / Dòng SP</th>
+                        <th class="px-2.5">Khách chính</th>
+                        <th class="px-2.5 text-right">Đơn</th>
+                        <th class="px-2.5 text-right">Tổng SP</th>
+                        <th class="px-2.5 text-right">Trễ/QH</th>
+                        <th class="px-2.5">Mức độ</th>
+                      </tr>
+                    </thead>
+                    <tbody id="topProductRows" class="divide-y divide-slate-100"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CỘT PHẢI (4/12): CHẤT LƯỢNG QC -->
+          <section id="sec-qc" class="xl:col-span-4 scroll-mt-[72px] bg-white rounded-xl shadow-xs border border-rose-200/90 p-3 sm:p-4 space-y-3 min-w-0">
+            <div class="flex flex-col gap-2 border-b border-slate-200/80 pb-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wide">🔍 Chất lượng & Phân tích Lỗi QC</h3>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Phân theo Công đoạn, Khách hàng, Nguồn & Nhóm lỗi</p>
+                </div>
+                <button type="button" onclick="openQcDrilldown(false)" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold cursor-pointer transition">Chi tiết QC</button>
+              </div>
+              <div class="inline-flex flex-wrap bg-slate-100 p-0.5 rounded-md border border-slate-200 w-fit">
                 <button type="button" data-qmode="stage" onclick="setQcChartMode('stage')" class="qmode-btn px-2 py-1 rounded text-[10px] font-semibold bg-slate-800 text-white cursor-pointer">Công đoạn</button>
                 <button type="button" data-qmode="customer" onclick="setQcChartMode('customer')" class="qmode-btn px-2 py-1 rounded text-[10px] font-medium text-slate-600 cursor-pointer">Khách hàng</button>
                 <button type="button" data-qmode="source" onclick="setQcChartMode('source')" class="qmode-btn px-2 py-1 rounded text-[10px] font-medium text-slate-600 cursor-pointer">Nguồn</button>
                 <button type="button" data-qmode="group" onclick="setQcChartMode('group')" class="qmode-btn px-2 py-1 rounded text-[10px] font-medium text-slate-600 cursor-pointer">Nhóm lỗi</button>
               </div>
-              <button type="button" onclick="openQcDrilldown(false)" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold cursor-pointer transition">Mở chi tiết QC</button>
             </div>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
-            <div class="lg:col-span-6 border border-slate-200/80 rounded-xl p-3 flex flex-col">
-              <h4 id="qcPrimaryTitle" class="font-bold text-slate-700 text-[11px] uppercase tracking-wide mb-2">📊 Top Công đoạn Lỗi QC (Theo SP lỗi)</h4>
-              <div class="relative h-56 w-full flex-1"><canvas id="qcStageChart"></canvas></div>
+            <div class="space-y-3">
+              <div class="border border-slate-200/80 rounded-xl p-3 flex flex-col">
+                <h4 id="qcPrimaryTitle" class="font-bold text-slate-700 text-[11px] uppercase tracking-wide mb-2">📊 Top Công đoạn Lỗi QC (Theo SP lỗi)</h4>
+                <div class="relative h-60 w-full flex-1"><canvas id="qcStageChart"></canvas></div>
+              </div>
+              <div class="border border-slate-200/80 rounded-xl p-3 flex flex-col">
+                <h4 class="font-bold text-slate-700 text-[11px] uppercase tracking-wide mb-2">📈 Xu hướng SP lỗi QC theo ngày</h4>
+                <div class="relative h-56 w-full flex-1"><canvas id="qcTrendChart"></canvas></div>
+              </div>
             </div>
-            <div class="lg:col-span-6 border border-slate-200/80 rounded-xl p-3 flex flex-col">
-              <h4 class="font-bold text-slate-700 text-[11px] uppercase tracking-wide mb-2">📈 Xu hướng SP lỗi QC theo ngày (Nguồn / Khách)</h4>
-              <div class="relative h-56 w-full flex-1"><canvas id="qcTrendChart"></canvas></div>
-            </div>
-          </div>
-        </section>
+          </section>
+
+        </div>
 
         <div id="sec-analysis-table" class="scroll-mt-[72px] bg-white rounded-xl shadow-xs border border-slate-200/90 overflow-hidden">
           <div class="px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-50 border-b border-slate-200/80 flex flex-col md:flex-row md:justify-between md:items-center gap-2.5">
