@@ -24,9 +24,8 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-variant-
 
 <!-- Sticky Top Navbar -->
 <header id="topNavbar" class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 text-white shadow-sm">
-<div class="w-full max-w-none px-3 sm:px-6 py-2.5 sm:py-3 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-2 sm:gap-3">
+<div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-2 sm:gap-3">
 <div class="flex items-center gap-2.5 sm:gap-3">
-<button type="button" onclick="toggleSideNav()" class="lg:hidden shrink-0 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-sm font-bold cursor-pointer" aria-label="Mở menu">☰</button>
 <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-lg bg-white p-1 shadow-xs flex items-center justify-center overflow-hidden">
 <img src="nthfactory.png" alt="NTH Factory" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
 <span class="hidden items-center justify-center text-base sm:text-lg">📊</span>
@@ -47,53 +46,12 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-variant-
 </div>
 </header>
 
-<!-- Mobile Drawer Backdrop -->
-<div id="sideBackdrop" onclick="toggleSideNav(false)" class="fixed inset-0 z-30 hidden bg-slate-900/50 lg:hidden"></div>
-
-<!-- Shell: Left Sidebar (~1/6 - 1/7 width on desktop) + Full Main Content -->
-<div class="w-full max-w-none flex min-h-[calc(100vh-var(--nav-h))]">
-<aside id="leftSidebar" style="top: var(--nav-h);" class="fixed lg:sticky left-0 z-40 lg:z-10 h-[calc(100vh-var(--nav-h))] w-60 lg:w-[15.5%] xl:w-[14.5%] shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-slate-900 text-slate-200 border-r border-slate-800 flex flex-col justify-between overflow-y-auto">
-<div class="p-2.5 space-y-3">
-<div class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Chức năng NTH</div>
-<nav class="space-y-1 text-xs">
-<a href="#sec-today" onclick="toggleSideNav(false)" class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-sky-600/20 text-sky-300 border border-sky-500/30 font-semibold">
-<span>🚨</span>
-<span class="truncate">Tồn đơn hôm nay</span>
-</a>
-<a href="#sec-period" onclick="toggleSideNav(false)" class="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-slate-800 text-slate-200 font-medium transition">
-<span>🎛️</span>
-<span class="truncate">Tra cứu theo kỳ</span>
-</a>
-<a href="#sec-analysis-table" onclick="toggleSideNav(false)" class="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-slate-800 text-slate-200 font-medium transition">
-<span>📋</span>
-<span class="truncate">Bảng 3 chế độ</span>
-</a>
-<button type="button" onclick="openQcDrilldown(false); toggleSideNav(false);" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-rose-950/60 text-rose-300 font-medium transition cursor-pointer text-left">
-<span>🔍</span>
-<span class="truncate">Chi tiết lỗi QC</span>
-</button>
-<div class="pt-2 mt-2 border-t border-slate-800 px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Phân hệ liên kết</div>
-<a href="https://nthfactory.github.io/nthscan/" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-slate-800 text-slate-300 transition">
-<span class="flex items-center gap-2 truncate"><span>📷</span><span class="truncate">Quét QR NTH</span></span>
-<span class="text-[10px] text-slate-500">↗</span>
-</a>
-<a href="https://chiendxwork1-ship-it.github.io/test2/" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-slate-800 text-slate-300 transition">
-<span class="flex items-center gap-2 truncate"><span>🏭</span><span class="truncate">Tổ máy & Lô</span></span>
-<span class="text-[10px] text-slate-500">↗</span>
-</a>
-</nav>
-</div>
-<div class="p-3 border-t border-slate-800 text-[10px] text-slate-400 leading-relaxed">
-NTH Factory • Điều hành sản xuất
-</div>
-</aside>
-
-<main class="flex-1 min-w-0 w-full max-w-none px-3 sm:px-6 py-4 sm:py-5 space-y-5 sm:space-y-6">
+<main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-5 sm:space-y-6">
 
 <!-- ===================================================================== -->
 <!-- PHÂN KHU 1: CẢNH BÁO & TỒN ĐƠN HÔM NAY (NỀN SÁNG - CỐ ĐỊNH TIÊU ĐỀ)    -->
 <!-- ===================================================================== -->
-<section id="sec-today" class="scroll-mt-[72px] relative space-y-2.5 sm:space-y-3.5">
+<section class="relative space-y-2.5 sm:space-y-3.5">
 <!-- Tiêu đề Phân khu 1 cố định khi cuộn trong khu vực 1 -->
 <div style="top: var(--nav-h);" class="sticky z-20 bg-slate-50/95 backdrop-blur py-2 -mx-3 px-3 sm:-mx-6 sm:px-6 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
 <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2 leading-snug">
@@ -103,8 +61,8 @@ NTH Factory • Điều hành sản xuất
 <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-sky-100 text-sky-800 border border-sky-200">Khu vực cố định hôm nay</span>
 </div>
 
-<!-- 7 Thẻ KPI hôm nay (cân đối 2 / 4 / 7 cột) -->
-<div id="todayCards" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 sm:gap-2.5"></div>
+<!-- 6 Thẻ KPI hôm nay -->
+<div id="todayCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-3"></div>
 
 <!-- 2 Biểu đồ khu Cảnh báo & Tồn đơn hôm nay -->
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
@@ -185,7 +143,7 @@ NTH Factory • Điều hành sản xuất
 <!-- ===================================================================== -->
 <!-- PHÂN KHU 2: PHÂN TÍCH & TRA CỨU THEO KỲ (TIÊU ĐỀ CỐ ĐỊNH TRONG KHU 2) -->
 <!-- ===================================================================== -->
-<div id="sec-period" class="scroll-mt-[72px] relative bg-slate-200/75 border border-slate-300/80 rounded-2xl p-2.5 sm:p-5 space-y-4 sm:space-y-5 shadow-inner">
+<div class="relative bg-slate-200/75 border border-slate-300/80 rounded-2xl p-2.5 sm:p-5 space-y-4 sm:space-y-5 shadow-inner">
 
 <!-- Thanh tiêu đề Phân khu 2 cố định khi cuộn trong khu vực 2 -->
 <div style="top: var(--nav-h);" class="sticky z-20 bg-[#1E3A5F]/95 backdrop-blur text-white px-3 sm:px-4 py-2.5 rounded-xl shadow-md border border-indigo-400/20 flex items-center justify-between gap-2">
@@ -352,7 +310,7 @@ NTH Factory • Điều hành sản xuất
 </div>
 
 <!-- BẢNG DỮ LIỆU PHÂN TÍCH 3 CHẾ ĐỘ (THEO KHÁCH ➔ THEO KHÁCH + SKU ➔ THEO TỪNG ĐƠN) -->
-<div id="sec-analysis-table" class="scroll-mt-[72px] bg-white rounded-xl shadow-xs border border-slate-200/90 overflow-hidden">
+<div class="bg-white rounded-xl shadow-xs border border-slate-200/90 overflow-hidden">
 <div class="px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-50 border-b border-slate-200/80 flex flex-col md:flex-row md:justify-between md:items-center gap-2.5">
 <!-- 3 Tab chọn chế độ xem -->
 <div class="grid grid-cols-3 sm:inline-flex gap-1 bg-slate-200/80 p-1 rounded-lg w-full md:w-auto" id="analysisModeTabs">
@@ -391,7 +349,6 @@ NTH Factory • Điều hành sản xuất
 </div>
 
 </main>
-</div>
 
 <!-- Modal xem chi tiết 3 chế độ: 1. Theo Khách -> 2. Theo Khách + SKU -> 3. Theo từng đơn -->
 <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeDrilldown()">
@@ -478,15 +435,6 @@ new ResizeObserver(syncNavbarHeight).observe(document.getElementById("topNavbar"
 window.addEventListener("resize", syncNavbarHeight);
 syncNavbarHeight();
 
-function toggleSideNav(forceState) {
-const aside = document.getElementById("leftSidebar");
-const backdrop = document.getElementById("sideBackdrop");
-if (!aside || !backdrop) return;
-const open = typeof forceState === "boolean" ? forceState : aside.classList.contains("-translate-x-full");
-aside.classList.toggle("-translate-x-full", !open);
-backdrop.classList.toggle("hidden", !open);
-}
-
 const fmtNum = n => (Number(n) || 0).toLocaleString("vi-VN");
 const fmtDateVi = iso => (iso && iso.length >= 10) ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : "";
 const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -517,6 +465,7 @@ return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String
 function unpackPayload(raw) {
 if (!raw || !raw.dict) {
 return {
+
 orders: (raw?.orders || []).map(o => ({ ...o, sku: o.product_name || "", product_name: o.sku || "" })),
 qc: raw?.qc || []
 };
@@ -1268,7 +1217,6 @@ openDrilldownWithList(label, list, customerFilter ? "sku_customer" : "customer")
 }
 
 function openFilteredDrilldown(type, val1 = "", val2 = "") {
-if (type === "QC") { openQcDrilldown(false); return; }
 let title = "Đơn hàng kỳ lọc";
 let list = LAST_FILTERED;
 let defaultView = "customer";
@@ -1294,60 +1242,7 @@ defaultView = "orders";
 openDrilldownWithList(title, list, defaultView);
 }
 
-function openQcDrilldown(todayOnly = false) {
-const today = getLocalDateStr(0);
-const from = todayOnly ? today : document.getElementById("fromDate").value;
-const to = todayOnly ? today : document.getElementById("toDate").value;
-const cust = todayOnly ? "" : document.getElementById("fCustomer").value;
-const qcList = DATA.qc.filter(x =>
-(!from || (x.qc_date && x.qc_date >= from)) &&
-(!to || (x.qc_date && x.qc_date <= to)) &&
-(!cust || x.customer === cust)
-).sort((a, b) => (b.qc_date || "").localeCompare(a.qc_date || "") || (b.defect_qty || 0) - (a.defect_qty || 0));
-
-const totalDef = qcList.reduce((s, x) => s + (Number(x.defect_qty) || 0), 0);
-document.getElementById("modalTitle").textContent = todayOnly
-? `🔍 Chi tiết SP lỗi QC hôm nay (${fmtDateVi(today)})`
-: "🔍 Chi tiết SP lỗi QC (Kỳ lọc)";
-document.getElementById("modalSub").textContent = `${fmtNum(qcList.length)} dòng ghi nhận • Tổng ${fmtNum(totalDef)} SP lỗi`;
-document.getElementById("modalSearch").value = "";
-document.getElementById("modalModeTabs").classList.add("hidden");
-
-const headEl = document.getElementById("modalHead");
-const bodyEl = document.getElementById("modalRows");
-const footerEl = document.getElementById("modalFooter");
-
-headEl.innerHTML = `
-<tr>
-<th class="px-3 py-2 font-semibold">#</th>
-<th class="px-3 py-2 font-semibold">Ngày QC</th>
-<th class="px-3 py-2 font-semibold">Khách hàng</th>
-<th class="px-3 py-2 font-semibold text-right">Số SP lỗi</th>
-</tr>`;
-
-const renderQcRows = (q) => {
-const matched = q ? qcList.filter(x => `${x.qc_date} ${x.customer}`.toLowerCase().includes(q)) : qcList;
-bodyEl.innerHTML = matched.length ? matched.map((x, idx) => `
-<tr class="hover:bg-rose-50/40">
-<td class="px-3 py-2 font-bold text-slate-400">${idx + 1}</td>
-<td class="px-3 py-2 text-slate-700">${esc(fmtDateVi(x.qc_date) || x.qc_date)}</td>
-<td class="px-3 py-2 font-semibold text-slate-800">${esc(x.customer || "Khác")}</td>
-<td class="px-3 py-2 text-right font-bold text-rose-600">${fmtNum(x.defect_qty)}</td>
-</tr>`).join("") : `<tr><td colspan="4" class="p-6 text-center text-slate-400">Không có ghi nhận lỗi QC.</td></tr>`;
-footerEl.classList.add("hidden");
-};
-
-window.__ACTIVE_QC_RENDER__ = renderQcRows;
-renderQcRows("");
-
-const modal = document.getElementById("detailModal");
-modal.classList.remove("hidden");
-modal.classList.add("flex");
-}
-
 function closeDrilldown() {
-window.__ACTIVE_QC_RENDER__ = null;
-document.getElementById("modalModeTabs").classList.remove("hidden");
 const modal = document.getElementById("detailModal");
 modal.classList.add("hidden");
 modal.classList.remove("flex");
@@ -1654,10 +1549,6 @@ const backlogAll = DATA.orders.filter(o => !o.delivery_date);
 const dueTodayPending = backlogAll.filter(o => o.due_date === today);
 const overdueAll = backlogAll.filter(o => o.sla_status === "OVERDUE" || (o.due_date && o.due_date < today));
 
-const qcToday = DATA.qc.filter(x => x.qc_date === today);
-const qcTodayDef = qcToday.reduce((s, x) => s + (Number(x.defect_qty) || 0), 0);
-const qcTodayCust = new Set(qcToday.map(x => x.customer || "Khác")).size;
-
 const countCust = arr => new Set(arr.map(o => o.customer || "Khác")).size;
 const newCustTotal = countCust(newToday);
 const newCustCus = countCust(newToday.filter(o => o.source === "Customs"));
@@ -1680,23 +1571,20 @@ const splitCustSrc = `
 <span onclick="event.stopPropagation(); openDrilldown('👥 Khách phát sinh hôm nay', 'NEW_TODAY', 'FBA')" class="underline decoration-dotted hover:text-teal-700 cursor-pointer">FBA: <b>${fmtNum(newCustFba)}</b></span>
 `;
 
-const cards = [
-["⚡ Đơn mới", `${fmtNum(newToday.length)} đơn`, `${fmtNum(sumQty(newToday))} SP • ${splitSrc(newToday, "⚡ Đơn mới hôm nay", "NEW_TODAY")}`, "border-slate-200/80 border-t-[3px] sm:border-t-4 border-t-sky-500 bg-white", "text-sky-700", `openDrilldown('⚡ Đơn mới hôm nay', 'NEW_TODAY')`],
-["👥 Khách hôm nay", `${fmtNum(newCustTotal)} khách`, `Phát sinh đơn • ${splitCustSrc}`, "border-slate-200/80 border-t-[3px] sm:border-t-4 border-t-teal-500 bg-white", "text-teal-700", `openDrilldown('👥 Khách phát sinh hôm nay', 'NEW_TODAY')`],
-["📅 Hẹn giao", `${fmtNum(dueToday.length)} đơn`, `<span onclick="event.stopPropagation(); openDrilldown('🚚 Đã xuất hôm nay', 'SHIPPED_TODAY')" class="underline decoration-dotted hover:text-emerald-700 cursor-pointer">Đã xuất: <b>${fmtNum(shippedToday.length)}</b> (${fmtNum(sumQty(shippedToday))} SP)</span>`, "border-slate-200/80 border-t-[3px] sm:border-t-4 border-t-indigo-500 bg-white", "text-indigo-700", `openDrilldown('📅 Hẹn giao hôm nay', 'DUE_TODAY')`],
-["🔥 Hôm nay chưa giao", `${fmtNum(dueTodayPending.length)} đơn`, `${fmtNum(sumQty(dueTodayPending))} SP cần xuất • ${splitSrc(dueTodayPending, "🔥 Đơn hẹn hôm nay chưa giao", "DUE_TODAY_PENDING")}`, "border-orange-300/90 border-t-[3px] sm:border-t-4 border-t-orange-500 bg-orange-50/60", "text-orange-700", `openDrilldown('🔥 Đơn hẹn hôm nay chưa giao', 'DUE_TODAY_PENDING')`],
-["⏳ Tồn chưa giao", `${fmtNum(backlogAll.length)} đơn`, `${fmtNum(sumQty(backlogAll))} SP • ${splitSrc(backlogAll, "⏳ Tồn chưa giao", "BACKLOG")}`, "border-amber-200/80 border-t-[3px] sm:border-t-4 border-t-amber-500 bg-amber-50/30", "text-amber-700", `openDrilldown('⏳ Tồn chưa giao', 'BACKLOG')`],
-["🚨 Tồn quá hạn", `${fmtNum(overdueAll.length)} đơn`, `${fmtNum(sumQty(overdueAll))} SP • ${splitSrc(overdueAll, "🚨 Tồn quá hạn", "OVERDUE")}`, "border-rose-200/80 border-t-[3px] sm:border-t-4 border-t-rose-500 bg-rose-50/40", "text-rose-700", `openDrilldown('🚨 Tồn quá hạn', 'OVERDUE')`],
-["🔍 Lỗi QC hôm nay", `${fmtNum(qcTodayDef)} SP`, `${fmtNum(qcToday.length)} lượt • ${fmtNum(qcTodayCust)} khách`, "border-rose-300/90 border-t-[3px] sm:border-t-4 border-t-rose-600 bg-rose-50/60", "text-rose-700", `openQcDrilldown(true)`]
-];
-
-document.getElementById("todayCards").innerHTML = cards.map(([title, main, sub, cls, txt, action]) => `
-<div onclick="${action}" class="p-2 sm:p-3 rounded-xl border shadow-xs cursor-pointer hover:shadow-md transition ${cls}">
+document.getElementById("todayCards").innerHTML = [
+["⚡ Đơn mới", `${fmtNum(newToday.length)} đơn`, `${fmtNum(sumQty(newToday))} SP • ${splitSrc(newToday, "⚡ Đơn mới hôm nay", "NEW_TODAY")}`, "border-slate-200/80 border-t-[3px] sm:border-t-4 border-t-sky-500 bg-white", "text-sky-700", "NEW_TODAY", "⚡ Đơn mới hôm nay"],
+["👥 Khách hôm nay", `${fmtNum(newCustTotal)} khách`, `Phát sinh đơn • ${splitCustSrc}`, "border-slate-200/80 border-t-[3px] sm:border-t-4 border-t-teal-500 bg-white", "text-teal-700", "NEW_TODAY", "👥 Khách phát sinh hôm nay"],
+["📅 Hẹn giao", `${fmtNum(dueToday.length)} đơn`, `<span onclick="event.stopPropagation(); openDrilldown('🚚 Đã xuất hôm nay', 'SHIPPED_TODAY')" class="underline decoration-dotted hover:text-emerald-700 cursor-pointer">Đã xuất: <b>${fmtNum(shippedToday.length)}</b> (${fmtNum(sumQty(shippedToday))} SP)</span>`, "border-slate-200/80 border-t-[3px] sm:border-t-4 border-t-indigo-500 bg-white", "text-indigo-700", "DUE_TODAY", "📅 Hẹn giao hôm nay"],
+["🔥 Hôm nay chưa giao", `${fmtNum(dueTodayPending.length)} đơn`, `${fmtNum(sumQty(dueTodayPending))} SP cần xuất • ${splitSrc(dueTodayPending, "🔥 Đơn hẹn hôm nay chưa giao", "DUE_TODAY_PENDING")}`, "border-orange-300/90 border-t-[3px] sm:border-t-4 border-t-orange-500 bg-orange-50/60", "text-orange-700", "DUE_TODAY_PENDING", "🔥 Đơn hẹn hôm nay chưa giao"],
+["⏳ Tồn chưa giao", `${fmtNum(backlogAll.length)} đơn`, `${fmtNum(sumQty(backlogAll))} SP • ${splitSrc(backlogAll, "⏳ Tồn chưa giao", "BACKLOG")}`, "border-amber-200/80 border-t-[3px] sm:border-t-4 border-t-amber-500 bg-amber-50/30", "text-amber-700", "BACKLOG", "⏳ Tồn chưa giao"],
+["🚨 Tồn quá hạn", `${fmtNum(overdueAll.length)} đơn`, `${fmtNum(sumQty(overdueAll))} SP • ${splitSrc(overdueAll, "🚨 Tồn quá hạn", "OVERDUE")}`, "border-rose-200/80 border-t-[3px] sm:border-t-4 border-t-rose-500 bg-rose-50/40", "text-rose-700", "OVERDUE", "🚨 Tồn quá hạn"]
+].map(([title, main, sub, cls, txt, key, fullTitle]) => `
+<div onclick="openDrilldown('${fullTitle}', '${key}')" class="p-2 sm:p-3.5 rounded-xl border shadow-xs cursor-pointer hover:shadow-md transition ${cls}">
 <div class="text-[10px] sm:text-xs font-semibold text-slate-600 flex justify-between items-center gap-1">
 <span class="truncate">${title}</span>
 <span class="text-[10px] text-slate-400 shrink-0">↗</span>
 </div>
-<div class="text-base sm:text-xl lg:text-xl font-extrabold tracking-tight mt-0.5 sm:mt-1 ${txt}">${main}</div>
+<div class="text-base sm:text-xl lg:text-2xl font-extrabold tracking-tight mt-0.5 sm:mt-1 ${txt}">${main}</div>
 <div class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 sm:mt-1 leading-tight sm:leading-relaxed">${sub}</div>
 </div>
 `).join("");
@@ -1818,7 +1706,7 @@ document.getElementById("kpiGrid").innerHTML = [
 ["Chưa giao", fmtNum(unshipped), "text-amber-600", "UNSHIPPED"],
 ["Đơn quá hạn", fmtNum(overdue), "text-rose-600", "OVERDUE"],
 ["Tỷ lệ SLA", slaRate + "%", "text-emerald-600", ""],
-["SP lỗi QC", fmtNum(qcDefects), "text-rose-600", "QC"]
+["SP lỗi QC", fmtNum(qcDefects), "text-rose-600", ""]
 ].map(([t, v, c, k]) => `
 <div ${k ? `onclick="openFilteredDrilldown('${k}')"` : ""} class="bg-white p-2.5 sm:p-3.5 rounded-xl border border-slate-200/90 shadow-xs ${k ? "cursor-pointer hover:shadow-md transition" : ""}">
 <div class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wide flex justify-between items-center">
@@ -1953,18 +1841,11 @@ currentPage = 1;
 renderAnalysisPage();
 });
 document.getElementById("modalSearch").addEventListener("input", () => {
-if (window.__ACTIVE_QC_RENDER__) {
-window.__ACTIVE_QC_RENDER__(document.getElementById("modalSearch").value.trim().toLowerCase());
-return;
-}
 MODAL_LIMIT = 100;
 renderModalRows();
 });
 document.addEventListener("keydown", e => {
-if (e.key === "Escape") {
-closeDrilldown();
-toggleSideNav(false);
-}
+if (e.key === "Escape") closeDrilldown();
 });
 
 // Tự động làm mới mỗi 4 phút khi treo web & đồng bộ lại khi quay lại tab
