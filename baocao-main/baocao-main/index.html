@@ -95,7 +95,7 @@
           <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-sky-100 text-sky-800 border border-sky-200">Khu vực cố định hôm nay</span>
         </div>
 
-        <div id="todayCards" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 sm:gap-2.5"></div>
+        <div id="todayCards" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 sm:gap-2.5"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
           <div class="lg:col-span-7 bg-white rounded-xl shadow-xs border border-slate-200/90 p-3 sm:p-4 flex flex-col">
@@ -769,6 +769,10 @@
       const backlog = DATA.orders.filter(o => !o.delivery_date), dueTodayPending = backlog.filter(o => o.due_date === today), overdueAll = backlog.filter(o => o.sla_status === "OVERDUE" || (o.due_date && o.due_date < today));
       const qcToday = DATA.qc.filter(x => x.qc_date === today), qcTodayDef = qcToday.reduce((s, x) => s + (Number(x.defect_qty) || 0), 0), qcTodayCust = new Set(qcToday.map(x => x.customer || "Khác")).size;
       const sumQty = arr => arr.reduce((s, o) => s + (Number(o.qty) || 0), 0), countCust = arr => new Set(arr.map(o => o.customer || "Khác")).size;
+      const newQtyToday = sumQty(newToday), shippedQtyToday = sumQty(shippedToday);
+      const baseTodayQty = shippedQtyToday > 0 ? shippedQtyToday : newQtyToday;
+      const baseTodayLabel = shippedQtyToday > 0 ? "SP đã xuất" : "SP mới";
+      const qcTodayRate = baseTodayQty > 0 ? ((qcTodayDef / baseTodayQty) * 100).toFixed(2) : "0.00";
       document.getElementById("todayCards").innerHTML = [
         ["⚡ Đơn mới", `${fmtNum(newToday.length)} đơn`, `${fmtNum(sumQty(newToday))} SP`, "border-t-4 border-t-sky-500 bg-white", "text-sky-700", "openDrilldown('⚡ Đơn mới hôm nay','NEW_TODAY')"],
         ["👥 Khách hôm nay", `${fmtNum(countCust(newToday))} khách`, "Phát sinh đơn", "border-t-4 border-t-teal-500 bg-white", "text-teal-700", "openDrilldown('👥 Khách hôm nay','NEW_TODAY')"],
@@ -776,7 +780,8 @@
         ["🔥 Hôm nay chưa giao", `${fmtNum(dueTodayPending.length)} đơn`, `${fmtNum(sumQty(dueTodayPending))} SP`, "border-t-4 border-t-orange-500 bg-orange-50/60", "text-orange-700", "openDrilldown('🔥 Hôm nay chưa giao','DUE_TODAY_PENDING')"],
         ["⏳ Tồn chưa giao", `${fmtNum(backlog.length)} đơn`, `${fmtNum(sumQty(backlog))} SP`, "border-t-4 border-t-amber-500 bg-amber-50/30", "text-amber-700", "openDrilldown('⏳ Tồn chưa giao','BACKLOG')"],
         ["🚨 Tồn quá hạn", `${fmtNum(overdueAll.length)} đơn`, `${fmtNum(sumQty(overdueAll))} SP`, "border-t-4 border-t-rose-500 bg-rose-50/40", "text-rose-700", "openDrilldown('🚨 Tồn quá hạn','OVERDUE')"],
-        ["🔍 Lỗi QC hôm nay", `${fmtNum(qcTodayDef)} SP`, `${fmtNum(qcToday.length)} lượt • ${fmtNum(qcTodayCust)} khách`, "border-t-4 border-t-rose-600 bg-rose-50/60", "text-rose-700", "openQcDrilldown(true)"]
+        ["🔍 Lỗi QC hôm nay", `${fmtNum(qcTodayDef)} SP`, `${fmtNum(qcToday.length)} lượt • ${fmtNum(qcTodayCust)} khách`, "border-t-4 border-t-rose-600 bg-rose-50/60", "text-rose-700", "openQcDrilldown(true)"],
+        ["📉 Tỷ lệ lỗi", `${qcTodayRate}%`, `${fmtNum(qcTodayDef)} / ${fmtNum(baseTodayQty)} ${baseTodayLabel}`, "border-t-4 border-t-rose-700 bg-rose-50/80", "text-rose-800", "openQcDrilldown(true)"]
       ].map(([t, m, s, c, tx, fn]) => `<div onclick="${fn}" class="p-2 sm:p-3 rounded-xl border border-slate-200/80 shadow-xs cursor-pointer hover:shadow-md transition ${c}"><div class="text-[10px] sm:text-xs font-semibold text-slate-600 flex justify-between"><span>${t}</span><span>↗</span></div><div class="text-base sm:text-xl font-extrabold mt-0.5 ${tx}">${m}</div><div class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">${s}</div></div>`).join("");
       renderTodayCharts();
       attachChartDrilldowns();
@@ -802,7 +807,15 @@
       updateStickyPeriodBadge(from, to);
       const filtered = DATA.orders.filter(o => { const d = o[dateField] || ""; if (from && (!d || d < from)) return false; if (to && (!d || d > to)) return false; if (src && o.source !== src) return false; if (cust && o.customer !== cust) return false; if (sla && o.sla_status !== sla) return false; if (q && !`${o.order_id} ${o.sku} ${o.product_name} ${o.customer}`.toLowerCase().includes(q)) return false; return true; });
       LAST_FILTERED = filtered;
-      const qcFiltered = DATA.qc.filter(x => (!from || (x.qc_date && x.qc_date >= from)) && (!to || (x.qc_date && x.qc_date <= to)) && (!cust || x.customer === cust));
+      const stageFilter = document.getElementById("fStage")?.value || "";
+      const matFilter = document.getElementById("fMaterialLoss")?.value || "";
+      const qcFiltered = DATA.qc.filter(x =>
+        (!from || (x.qc_date && x.qc_date >= from)) &&
+        (!to || (x.qc_date && x.qc_date <= to)) &&
+        (!cust || x.customer === cust) &&
+        (!stageFilter || x.stage === stageFilter) &&
+        (!matFilter || (matFilter === "YES" ? hasQcMaterialLoss_(x) : !hasQcMaterialLoss_(x)))
+      );
       renderQcCharts(qcFiltered);
       document.getElementById("filterSummary").innerHTML = `Đang lọc theo <b>${document.getElementById("dateType").selectedOptions[0].text}</b> (${from || "Đầu kỳ"} ➔ ${to || "Hiện tại"}) • Tìm thấy: <b class="text-sky-700">${fmtNum(filtered.length)}</b> dòng.`;
       const totalQty = filtered.reduce((s, o) => s + (Number(o.qty) || 0), 0), unshipped = filtered.filter(o => !o.delivery_date).length, overdue = filtered.filter(o => o.sla_status === "OVERDUE").length, late = filtered.filter(o => o.sla_status === "DELIVERED_LATE").length;
@@ -849,7 +862,11 @@
 
     document.querySelectorAll(".qbtn").forEach(b => b.addEventListener("click", () => applyQuickRange(b.dataset.range)));
     ["fromDate", "toDate"].forEach(id => document.getElementById(id).addEventListener("input", () => { currentRange = "custom"; updateQuickButtonsUI("custom"); renderFiltered(false); }));
-    ["dateType", "fSource", "fCustomer", "fStage", "fMaterialLoss", "fSla", "fSearch"].forEach(id => document.getElementById(id).addEventListener("input", () => renderFiltered(false)));
+    ["dateType", "fSource", "fCustomer", "fStage", "fMaterialLoss", "fSla"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.addEventListener("change", () => renderFiltered(false)); el.addEventListener("input", () => renderFiltered(false)); }
+    });
+    document.getElementById("fSearch")?.addEventListener("input", () => renderFiltered(false));
     document.getElementById("todaySort").addEventListener("change", renderTodaySection);
     document.getElementById("pageSizeSelect").addEventListener("change", e => { pageSize = Number(e.target.value) || 50; currentPage = 1; renderAnalysisPage(); });
     document.getElementById("modalSearch").addEventListener("input", () => { if (window.__ACTIVE_QC_RENDER__) { window.__ACTIVE_QC_RENDER__(document.getElementById("modalSearch").value.trim().toLowerCase()); return; } MODAL_LIMIT = 100; renderModalRows(); });
