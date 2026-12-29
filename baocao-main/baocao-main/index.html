@@ -195,6 +195,8 @@
               <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Nguồn đơn</label><select id="fSource" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"><option value="">TẤT CẢ</option></select></div>
               <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Khách hàng</label><select id="fCustomer" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"><option value="">TẤT CẢ</option></select></div>
               <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Trạng thái SLA</label><select id="fSla" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"><option value="">TẤT CẢ</option><option value="OVERDUE">Quá hạn</option><option value="IN_PROGRESS">Chưa giao (Trong hạn)</option><option value="DELIVERED_ON_TIME">Đã giao đúng hạn</option><option value="DELIVERED_LATE">Đã giao trễ</option></select></div>
+              <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Bộ phận phát hiện</label><select id="fStage" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"><option value="">TẤT CẢ</option></select></div>
+              <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Tiêu hao NVL</label><select id="fMaterialLoss" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"><option value="">TẤT CẢ</option><option value="YES">Có tiêu hao NVL</option><option value="NO">Không tiêu hao NVL</option></select></div>
               <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Tìm nhanh</label><input id="fSearch" type="text" placeholder="Mã đơn, SKU, SP..." class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"></div>
             </div>
             <div id="filterSummary" class="text-[11px] sm:text-xs text-slate-700 bg-white px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-indigo-200/70"></div>
@@ -370,6 +372,7 @@
       document.getElementById("scopeHint").textContent = raw.cutoff === "ALL" ? `Đang có toàn bộ ${fmtNum(DATA.orders.length)} đơn trong năm` : `Dữ liệu từ ${cutoffText} + Toàn bộ tồn đơn (${fmtNum(DATA.orders.length)} đơn)`;
       fillSelect("fSource", [...new Set(DATA.orders.map(o => o.source).filter(Boolean))]);
       fillSelect("fCustomer", [...new Set(DATA.orders.map(o => o.customer).filter(Boolean))].sort());
+      fillSelect("fStage", [...new Set(DATA.qc.map(x => x.stage).filter(Boolean))].sort());
       renderTodaySection();
       if (preservePage) renderFiltered(true); else applyQuickRange(currentRange);
     }
@@ -459,11 +462,15 @@
       const from = todayOnly ? today : document.getElementById("fromDate").value;
       const to = todayOnly ? today : document.getElementById("toDate").value;
       const cust = todayOnly ? "" : document.getElementById("fCustomer").value;
+      const stageFilter = todayOnly ? "" : (document.getElementById("fStage")?.value || "");
+      const matFilter = todayOnly ? "" : (document.getElementById("fMaterialLoss")?.value || "");
       const qcList = DATA.qc.filter(x =>
         (Number(x.defect_qty) || 0) > 0 &&
         (!from || (x.qc_date && x.qc_date >= from)) &&
         (!to || (x.qc_date && x.qc_date <= to)) &&
-        (!cust || x.customer === cust)
+        (!cust || x.customer === cust) &&
+        (!stageFilter || x.stage === stageFilter) &&
+        (!matFilter || (matFilter === "YES" ? hasQcMaterialLoss_(x) : !hasQcMaterialLoss_(x)))
       ).sort((a, b) => (b.qc_date || "").localeCompare(a.qc_date || "") || (b.defect_qty || 0) - (a.defect_qty || 0));
 
       const totalDef = qcList.reduce((s, x) => s + (Number(x.defect_qty) || 0), 0);
@@ -628,7 +635,15 @@
       const from = document.getElementById("fromDate").value;
       const to = document.getElementById("toDate").value;
       const cust = document.getElementById("fCustomer").value;
-      const qcFiltered = DATA.qc.filter(x => (!from || (x.qc_date && x.qc_date >= from)) && (!to || (x.qc_date && x.qc_date <= to)) && (!cust || x.customer === cust));
+      const stageFilter = document.getElementById("fStage")?.value || "";
+      const matFilter = document.getElementById("fMaterialLoss")?.value || "";
+      const qcFiltered = DATA.qc.filter(x =>
+        (!from || (x.qc_date && x.qc_date >= from)) &&
+        (!to || (x.qc_date && x.qc_date <= to)) &&
+        (!cust || x.customer === cust) &&
+        (!stageFilter || x.stage === stageFilter) &&
+        (!matFilter || (matFilter === "YES" ? hasQcMaterialLoss_(x) : !hasQcMaterialLoss_(x)))
+      );
       renderQcCharts(qcFiltered);
     }
 
@@ -771,6 +786,16 @@
       document.getElementById("todayCustomerRows").innerHTML = list.map(r => `<tr><td class="px-3 py-2 font-semibold sticky left-0 bg-white">${esc(r.customer)}</td><td class="px-3 py-2 text-center">${esc(r.source)}</td><td class="px-3 py-2 text-right">${fmtNum(r.newCnt)}</td><td class="px-3 py-2 text-right">${fmtNum(r.newQty)}</td><td class="px-3 py-2 text-right">${fmtNum(r.dueCnt)}</td><td class="px-3 py-2 text-right">${fmtNum(r.dueQty)}</td><td class="px-3 py-2 text-right">${fmtNum(r.shippedCnt)}</td><td class="px-3 py-2 text-right">${fmtNum(r.shippedQty)}</td><td class="px-3 py-2 text-right font-semibold text-amber-700">${fmtNum(r.pendingCnt)}</td><td class="px-3 py-2 text-right">${fmtNum(r.pendingQty)}</td><td class="px-3 py-2 text-right font-bold ${r.overdueCnt ? "text-rose-600" : "text-slate-400"}">${fmtNum(r.overdueCnt)}</td><td class="px-3 py-2 text-right">${fmtNum(r.overdueQty)}</td><td class="px-3 py-2">${r.overdueCnt ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-semibold">🚨 ${r.overdueCnt} QH</span>` : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-semibold">🟢 Bình thường</span>`}</td></tr>`).join("");
     }
 
+    function hasQcMaterialLoss_(x) {
+      const qty = Number(x.defect_qty) || 0;
+      if (qty <= 0) return false;
+      const txt = `${x.stage || ""} ${x.error_group || ""} ${x.error_detail || ""}`.toLowerCase();
+      if (/(không tiêu hao|không hao|không mất|khách gửi sai|sai file|thiếu phụ kiện|thiếu chi tiết|lỗi nhập)/i.test(txt) && !/(cắt hỏng|hỏng bề mặt|trầy|nứt|vỡ|gãy|cháy|lem keo|dán lệch|in sai|sai màu|hủy)/i.test(txt)) {
+        return false;
+      }
+      return true;
+    }
+
     function renderFiltered(preservePage = false) {
       if (!preservePage) currentPage = 1;
       const today = getLocalDateStr(0), dateField = document.getElementById("dateType").value, from = document.getElementById("fromDate").value, to = document.getElementById("toDate").value, src = document.getElementById("fSource").value, cust = document.getElementById("fCustomer").value, sla = document.getElementById("fSla").value, q = document.getElementById("fSearch").value.trim().toLowerCase();
@@ -783,7 +808,17 @@
       const totalQty = filtered.reduce((s, o) => s + (Number(o.qty) || 0), 0), unshipped = filtered.filter(o => !o.delivery_date).length, overdue = filtered.filter(o => o.sla_status === "OVERDUE").length, late = filtered.filter(o => o.sla_status === "DELIVERED_LATE").length;
       const slaRate = filtered.length ? Math.max(0, ((filtered.length - overdue - late) / filtered.length) * 100).toFixed(1) : "100.0";
       const qcDefects = qcFiltered.reduce((s, x) => s + (Number(x.defect_qty) || 0), 0);
-      document.getElementById("kpiGrid").innerHTML = [["Tổng đơn kỳ lọc", fmtNum(filtered.length), "text-slate-900", "ALL"], ["Tổng sản phẩm", fmtNum(totalQty), "text-sky-700", "ALL"], ["Chưa giao", fmtNum(unshipped), "text-amber-600", "UNSHIPPED"], ["Đơn quá hạn", fmtNum(overdue), "text-rose-600", "OVERDUE"], ["Tỷ lệ SLA", slaRate + "%", "text-emerald-600", ""], ["SP lỗi QC", fmtNum(qcDefects), "text-rose-600", "QC"]].map(([t, v, c, k]) => `<div ${k ? `onclick="openFilteredDrilldown('${k}')"` : ""} class="bg-white p-2.5 sm:p-3.5 rounded-xl border border-slate-200/90 shadow-xs ${k ? "cursor-pointer hover:shadow-md" : ""}"><div class="text-[10px] font-semibold text-slate-500 uppercase flex justify-between"><span>${t}</span>${k ? "<span>↗</span>" : ""}</div><div class="text-lg sm:text-2xl font-extrabold mt-0.5 ${c}">${v}</div></div>`).join("");
+      const defectRate = totalQty ? ((qcDefects / totalQty) * 100).toFixed(2) : "0.00";
+      document.getElementById("kpiGrid").className = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 sm:gap-3";
+      document.getElementById("kpiGrid").innerHTML = [
+        ["Tổng đơn kỳ lọc", fmtNum(filtered.length), "text-slate-900", "ALL"],
+        ["Tổng sản phẩm", fmtNum(totalQty), "text-sky-700", "ALL"],
+        ["Chưa giao", fmtNum(unshipped), "text-amber-600", "UNSHIPPED"],
+        ["Đơn quá hạn", fmtNum(overdue), "text-rose-600", "OVERDUE"],
+        ["Tỷ lệ SLA", slaRate + "%", "text-emerald-600", ""],
+        ["SP lỗi QC", fmtNum(qcDefects), "text-rose-600", "QC"],
+        ["Tỷ lệ lỗi", defectRate + "%", "text-rose-700", "QC"]
+      ].map(([t, v, c, k]) => `<div ${k ? `onclick="openFilteredDrilldown('${k}')"` : ""} class="bg-white p-2.5 sm:p-3.5 rounded-xl border border-slate-200/90 shadow-xs ${k ? "cursor-pointer hover:shadow-md" : ""}"><div class="text-[10px] font-semibold text-slate-500 uppercase flex justify-between"><span>${t}</span>${k ? "<span>↗</span>" : ""}</div><div class="text-lg sm:text-2xl font-extrabold mt-0.5 ${c}">${v}</div></div>`).join("");
       const qcByCust = {}; qcFiltered.forEach(x => { qcByCust[x.customer || "Khác"] = (qcByCust[x.customer || "Khác"] || 0) + (Number(x.defect_qty) || 0); });
       const custMap = new Map(), skuMap = new Map(), skuCustMap = new Map();
       filtered.forEach(o => { const c = o.customer || "Khác", sku = o.sku || o.product_name || "Chưa rõ", qv = Number(o.qty) || 0, isP = !o.delivery_date, isO = isP && (o.sla_status === "OVERDUE" || (o.due_date && o.due_date < today)), isB = o.sla_status === "OVERDUE" || o.sla_status === "DELIVERED_LATE"; if (!custMap.has(c)) custMap.set(c, { customer: c, sourceSet: new Set(), orders: 0, qty: 0, pending: 0, overdue: 0, badSla: 0 }); const ci = custMap.get(c); if (o.source) ci.sourceSet.add(o.source); ci.orders++; ci.qty += qv; if (isP) ci.pending++; if (isO) ci.overdue++; if (isB) ci.badSla++; if (!skuMap.has(sku)) skuMap.set(sku, { sku, custCount: {}, orders: 0, qty: 0, badSla: 0 }); const si = skuMap.get(sku); si.orders++; si.qty += qv; if (isB) si.badSla++; si.custCount[c] = (si.custCount[c] || 0) + 1; const sck = `${c}|||${sku}`; if (!skuCustMap.has(sck)) skuCustMap.set(sck, { customer: c, sku, product_name: o.product_name || "", sourceSet: new Set(), orders: 0, qty: 0, pending: 0, overdue: 0 }); const sci = skuCustMap.get(sck); if (o.source) sci.sourceSet.add(o.source); sci.orders++; sci.qty += qv; if (isP) sci.pending++; if (isO) sci.overdue++; });
@@ -814,7 +849,7 @@
 
     document.querySelectorAll(".qbtn").forEach(b => b.addEventListener("click", () => applyQuickRange(b.dataset.range)));
     ["fromDate", "toDate"].forEach(id => document.getElementById(id).addEventListener("input", () => { currentRange = "custom"; updateQuickButtonsUI("custom"); renderFiltered(false); }));
-    ["dateType", "fSource", "fCustomer", "fSla", "fSearch"].forEach(id => document.getElementById(id).addEventListener("input", () => renderFiltered(false)));
+    ["dateType", "fSource", "fCustomer", "fStage", "fMaterialLoss", "fSla", "fSearch"].forEach(id => document.getElementById(id).addEventListener("input", () => renderFiltered(false)));
     document.getElementById("todaySort").addEventListener("change", renderTodaySection);
     document.getElementById("pageSizeSelect").addEventListener("change", e => { pageSize = Number(e.target.value) || 50; currentPage = 1; renderAnalysisPage(); });
     document.getElementById("modalSearch").addEventListener("input", () => { if (window.__ACTIVE_QC_RENDER__) { window.__ACTIVE_QC_RENDER__(document.getElementById("modalSearch").value.trim().toLowerCase()); return; } MODAL_LIMIT = 100; renderModalRows(); });
