@@ -174,12 +174,12 @@
           </div>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <span id="stickyPeriodBadge" class="inline-block px-2 py-0.5 text-[10px] font-semibold rounded bg-white/15 text-sky-100 truncate max-w-[165px] sm:max-w-none">Kỳ: 7 ngày</span>
-            <button type="button" id="toggleFilterBtn" onclick="toggleFilterPanel()" class="md:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 cursor-pointer"><span>⚙️ Lọc</span><span id="toggleFilterIcon">▾</span></button>
+            <button type="button" id="toggleFilterBtn" onclick="toggleFilterPanel()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 cursor-pointer"><span id="toggleFilterLabel">Thu gọn lọc</span><span id="toggleFilterIcon">▴</span></button>
           </div>
         </div>
 
         <section class="bg-white rounded-xl shadow-sm border border-indigo-200/80 overflow-hidden">
-          <div class="p-2.5 sm:p-4 space-y-2.5 sm:space-y-3.5 bg-indigo-50/35">
+          <div class="p-2 sm:p-2.5 space-y-2 bg-indigo-50/35">
             <div class="grid grid-cols-3 sm:inline-flex sm:flex-wrap gap-1 bg-slate-200/80 p-1 rounded-lg w-full lg:w-auto" id="quickButtons">
               <button data-range="today" class="qbtn px-2 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-medium text-center text-slate-600">Hôm nay</button>
               <button data-range="yesterday" class="qbtn px-2 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-medium text-center text-slate-600">Hôm qua</button>
@@ -188,18 +188,18 @@
               <button data-range="30d" class="qbtn px-2 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-medium text-center text-slate-600">30 ngày</button>
               <button data-range="all" class="qbtn px-2 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-medium text-center text-slate-600">Tất cả đã tải</button>
             </div>
-            <div id="advancedFilters" class="hidden md:grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3 pt-2 border-t border-indigo-100">
-              <div class="col-span-2 md:col-span-1"><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Loại ngày</label><select id="dateType" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"><option value="order_date">Ngày Order</option><option value="due_date">Ngày Hẹn Giao</option><option value="delivery_date">Ngày Giao Thực Tế</option></select></div>
-              <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Từ ngày</label><input id="fromDate" type="date" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"></div>
-              <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Đến ngày</label><input id="toDate" type="date" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"></div>
-              <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Nguồn đơn</label><select id="fSource" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"><option value="">TẤT CẢ</option></select></div>
-              <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Khách hàng</label><select id="fCustomer" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"><option value="">TẤT CẢ</option></select></div>
-              <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Trạng thái SLA</label><select id="fSla" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"><option value="">TẤT CẢ</option><option value="OVERDUE">Quá hạn</option><option value="IN_PROGRESS">Chưa giao (Trong hạn)</option><option value="DELIVERED_ON_TIME">Đã giao đúng hạn</option><option value="DELIVERED_LATE">Đã giao trễ</option></select></div>
-              <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Bộ phận phát hiện</label><select id="fStage" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"><option value="">TẤT CẢ</option></select></div>
-              <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Tiêu hao NVL</label><select id="fMaterialLoss" class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"><option value="">TẤT CẢ</option><option value="YES">Có tiêu hao NVL</option><option value="NO">Không tiêu hao NVL</option></select></div>
-              <div><label class="block text-[10px] sm:text-[11px] font-semibold text-slate-600 uppercase mb-1">Tìm nhanh</label><input id="fSearch" type="text" placeholder="Mã đơn, SKU, SP..." class="w-full bg-white border border-slate-300/80 rounded-lg px-2 py-1.5 text-xs"></div>
+            <div id="advancedFilters" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9 gap-1.5 sm:gap-2 pt-2 border-t border-indigo-100">
+              <div class="col-span-1"><label class="block text-[9px] sm:text-[10px] font-semibold text-slate-600 uppercase mb-0.5 truncate">Loại ngày</label><select id="dateType" class="w-full bg-white border border-slate-300/80 rounded-md px-1.5 py-1 text-[11px]"><option value="order_date">Ngày Order</option><option value="due_date">Ngày Hẹn Giao</option><option value="delivery_date">Ngày Giao Thực Tế</option></select></div>
+              <div><label class="block text-[9px] sm:text-[10px] font-semibold text-slate-600 uppercase mb-0.5 truncate">Từ ngày</label><input id="fromDate" type="date" class="w-full bg-white border border-slate-300/80 rounded-md px-1.5 py-1 text-[11px]"></div>
+              <div><label class="block text-[9px] sm:text-[10px] font-semibold text-slate-600 uppercase mb-0.5 truncate">Đến ngày</label><input id="toDate" type="date" class="w-full bg-white border border-slate-300/80 rounded-md px-1.5 py-1 text-[11px]"></div>
+              <div><label class="block text-[9px] sm:text-[10px] font-semibold text-slate-600 uppercase mb-0.5 truncate">Nguồn đơn</label><select id="fSource" class="w-full bg-white border border-slate-300/80 rounded-md px-1.5 py-1 text-[11px]"><option value="">TẤT CẢ</option></select></div>
+              <div><label class="block text-[9px] sm:text-[10px] font-semibold text-slate-600 uppercase mb-0.5 truncate">Khách hàng</label><select id="fCustomer" class="w-full bg-white border border-slate-300/80 rounded-md px-1.5 py-1 text-[11px]"><option value="">TẤT CẢ</option></select></div>
+              <div><label class="block text-[9px] sm:text-[10px] font-semibold text-slate-600 uppercase mb-0.5 truncate">Trạng thái SLA</label><select id="fSla" class="w-full bg-white border border-slate-300/80 rounded-md px-1.5 py-1 text-[11px]"><option value="">TẤT CẢ</option><option value="OVERDUE">Quá hạn</option><option value="IN_PROGRESS">Chưa giao (Trong hạn)</option><option value="DELIVERED_ON_TIME">Đã giao đúng hạn</option><option value="DELIVERED_LATE">Đã giao trễ</option></select></div>
+              <div><label class="block text-[9px] sm:text-[10px] font-semibold text-slate-600 uppercase mb-0.5 truncate">Bộ phận phát hiện</label><select id="fStage" class="w-full bg-white border border-slate-300/80 rounded-md px-1.5 py-1 text-[11px]"><option value="">TẤT CẢ</option></select></div>
+              <div><label class="block text-[9px] sm:text-[10px] font-semibold text-slate-600 uppercase mb-0.5 truncate">Tiêu hao NVL</label><select id="fMaterialLoss" class="w-full bg-white border border-slate-300/80 rounded-md px-1.5 py-1 text-[11px]"><option value="">TẤT CẢ</option><option value="YES">Có tiêu hao NVL</option><option value="NO">Không tiêu hao NVL</option></select></div>
+              <div><label class="block text-[9px] sm:text-[10px] font-semibold text-slate-600 uppercase mb-0.5 truncate">Tìm nhanh</label><input id="fSearch" type="text" placeholder="Mã đơn, SKU, SP..." class="w-full bg-white border border-slate-300/80 rounded-md px-1.5 py-1 text-[11px]"></div>
             </div>
-            <div id="filterSummary" class="text-[11px] sm:text-xs text-slate-700 bg-white px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-indigo-200/70"></div>
+            <div id="filterSummary" class="text-[10px] sm:text-[11px] text-slate-700 bg-white px-2 py-1 rounded-md border border-indigo-200/70 flex flex-wrap items-center justify-between gap-2"></div>
           </div>
         </section>
 
@@ -399,7 +399,16 @@
     const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const escAttr = s => String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
     const slaBadge = s => ({ OVERDUE:'<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 font-semibold text-[11px]">Quá hạn</span>', IN_PROGRESS:'<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-700 font-semibold text-[11px]">Chờ giao</span>', DELIVERED_LATE:'<span class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-700 font-semibold text-[11px]">Giao trễ</span>', DELIVERED_ON_TIME:'<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-semibold text-[11px]">Đúng hạn</span>' }[s] || `<span class="text-slate-500">${esc(s)}</span>`);
-    function toggleFilterPanel() { const p = document.getElementById("advancedFilters"), i = document.getElementById("toggleFilterIcon"), h = p.classList.contains("hidden"); p.classList.toggle("hidden", !h); p.classList.toggle("grid", h); i.textContent = h ? "▴" : "▾"; }
+    function toggleFilterPanel() {
+      const p = document.getElementById("advancedFilters");
+      const i = document.getElementById("toggleFilterIcon");
+      const lbl = document.getElementById("toggleFilterLabel");
+      const h = p.classList.contains("hidden");
+      p.classList.toggle("hidden", !h);
+      p.classList.toggle("grid", h);
+      if (i) i.textContent = h ? "▴" : "▾";
+      if (lbl) lbl.textContent = h ? "Thu gọn lọc" : "Mở lọc";
+    }
     function getLocalDateStr(o = 0) { const d = new Date(); d.setDate(d.getDate() + o); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
 
     function unpackPayload(raw) {
@@ -933,6 +942,16 @@
       return true;
     }
 
+    function resetFilters() {
+      ["fSource", "fCustomer", "fStage", "fMaterialLoss", "fSla"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      const s = document.getElementById("fSearch");
+      if (s) s.value = "";
+      renderFiltered(false);
+    }
+
     function renderFiltered(preservePage = false) {
       if (!preservePage) currentPage = 1;
       const today = getLocalDateStr(0), dateField = document.getElementById("dateType").value, from = document.getElementById("fromDate").value, to = document.getElementById("toDate").value, src = document.getElementById("fSource").value, cust = document.getElementById("fCustomer").value, sla = document.getElementById("fSla").value, q = document.getElementById("fSearch").value.trim().toLowerCase();
@@ -949,7 +968,10 @@
         (!matFilter || (matFilter === "YES" ? hasQcMaterialLoss_(x) : !hasQcMaterialLoss_(x)))
       );
       renderQcCharts(qcFiltered);
-      document.getElementById("filterSummary").innerHTML = `Đang lọc theo <b>${document.getElementById("dateType").selectedOptions[0].text}</b> (${from || "Đầu kỳ"} ➔ ${to || "Hiện tại"}) • Tìm thấy: <b class="text-sky-700">${fmtNum(filtered.length)}</b> dòng.`;
+      document.getElementById("filterSummary").innerHTML = `
+        <span>Đang lọc theo <b>${document.getElementById("dateType").selectedOptions[0].text}</b> (${from || "Đầu kỳ"} ➔ ${to || "Hiện tại"}) • Tìm thấy: <b class="text-sky-700">${fmtNum(filtered.length)}</b> dòng.</span>
+        <button type="button" onclick="resetFilters()" class="text-[10px] font-semibold text-sky-700 hover:text-sky-900 underline cursor-pointer">Đặt lại lọc</button>
+      `;
       const totalQty = filtered.reduce((s, o) => s + (Number(o.qty) || 0), 0), unshipped = filtered.filter(o => !o.delivery_date).length, overdue = filtered.filter(o => o.sla_status === "OVERDUE").length, late = filtered.filter(o => o.sla_status === "DELIVERED_LATE").length;
       const slaRate = filtered.length ? Math.max(0, ((filtered.length - overdue - late) / filtered.length) * 100).toFixed(1) : "100.0";
       const qcDefects = qcFiltered.reduce((s, x) => s + (Number(x.defect_qty) || 0), 0);
